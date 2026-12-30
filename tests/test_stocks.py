@@ -66,5 +66,6 @@ def test_tables_work_for_a_period_shorter_than_the_rolling_window():
     from stock_tables import daily_losses, metric_rows
     for days in (60, 15):
         p = pd.DataFrame(dict(date=[f"2020-{i:03d}" for i in range(days)], y=0.0, mu=0.5, lo=-1.0, hi=1.0, policy="never", seed=0))
+        p = pd.concat([p, p.assign(seed=1)])
         row = metric_rows("short", daily_losses(p), p)[0]
         assert row["days"] == days and row["coverage"] == 1 and row["worst_126_day_coverage"] == 1 and np.isclose(row["rmse"], 0.5)
