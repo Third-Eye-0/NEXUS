@@ -104,13 +104,7 @@ python experiments/check_manual.py
 tectonic -X compile docs/paper/paper.tex
 ```
 
-`check_numbers.py` must end with `0 wrong` for every document. For the private PDF (only if you have the folder `private/`):
-
-```bash
-python private/make_figs.py
-python private/check_examples.py
-tectonic -X compile private/NEXUS_explained.tex
-```
+`check_numbers.py` must end with `0 wrong` for every document.
 
 ## 6. Resume an interrupted run
 

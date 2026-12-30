@@ -17,7 +17,6 @@ tests/                 automatic checks (pytest)
 docs/                  theory, notes, decisions, progress, paper, final report
 results/               saved raw results, tables and figures
 nexus_stock/           version 1, kept unchanged as a record
-private/               study PDF, not in git
 ```
 
 ## How data move through the project
@@ -136,9 +135,10 @@ Without `common.py` no script runs. Each other script can be removed without bre
 | `README.md` | overview and main results |
 | `MANUAL.md` | this file |
 | `GUIDE.md` | how to run everything |
+| `LICENSE` | MIT licence |
 | `requirements.txt` | exact package versions |
 | `pytest.ini` | tells pytest to use `tests/` only |
-| `.gitignore` | what git ignores: environment, raw data, `private/`, partial results |
+| `.gitignore` | what git ignores: environment, raw data, local files, partial results |
 | `docs/PROGRESS.md` | status of each phase |
 | `docs/DECISIONS.md` | every decision and its reason |
 | `docs/NOTES.md` | short notes on each statistical module |
@@ -179,10 +179,6 @@ Kept as it was, because its 2007-2018 results had been seen before this version 
 | `nexus_stock/run_stock.py`, `nexus_stock/choose_model.py`, `nexus_stock/plot.py` | first scripts |
 | `nexus_stock/tests/test_nexus.py` | first tests |
 | `nexus_stock/results/*` | first results |
-
-## `private/` (not in git)
-
-`NEXUS_explained.pdf` is the study document; `NEXUS_explained.tex` and `ch01.tex` to `ch16.tex` are its source. `check_examples.py` recomputes every worked example and compares it with the text. `make_figs.py` draws its figures.
 
 ## Where do I change this?
 
