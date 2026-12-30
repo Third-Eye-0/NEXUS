@@ -1,0 +1,14 @@
+# Phase 3: false alarm rate without a change, detection delay with one. Development seeds.
+name: monitoring
+reps: 300
+first_seed: 5000
+n_train: 1500
+n_cal: 500
+n_ref: [500, 1000]
+block: [8, 25, 50, 100]   # block length used when the threshold is bootstrapped
+ramp: 1000
+horizon: 4000        # steps watched after the reference block
+cusum_k: 0.25
+arl: 1000
+settings: [[S0, gaussian], [S1, gaussian], [S2, gaussian], [S3, gaussian], [S4, gaussian], [S5, gaussian], [S6, gaussian],
+           [S0, garch], [S1, garch], [S4, garch]]
