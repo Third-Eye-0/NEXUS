@@ -1,0 +1,9 @@
+policy,rmse,coverage,worst_6m_coverage,width,interval_score,recal,finetune,retrain,cost_M,sec
+Never update,0.85,0.843,0.743,2.373,3.685,0.0,0.0,0.0,0.0,0.022
+Interval feedback only (ACI),0.85,0.897,0.844,2.809,3.602,0.0,0.0,0.0,0.0,0.177
+Retrain every year,0.833,0.908,0.783,2.852,3.55,0.0,0.0,11.0,2.633,101.116
+Alarm: always recalibrate,0.85,0.912,0.799,2.979,3.655,6.333,0.0,0.0,0.0,0.477
+Alarm: always fine-tune,0.952,0.904,0.669,3.868,4.683,0.0,6.0,0.0,0.09,6.633
+Alarm: always retrain,0.83,0.885,0.788,2.646,3.482,0.0,0.0,7.667,2.09,86.189
+NEXUS (ordinary tests),0.849,0.91,0.799,2.965,3.646,6.0,0.667,0.333,0.089,3.656
+NEXUS (block tests),0.849,0.91,0.799,2.965,3.646,6.0,0.667,0.333,0.089,3.601

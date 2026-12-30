@@ -1,0 +1,128 @@
+[
+ {
+  "row": 1982,
+  "event": "alarm",
+  "signal": "errors up",
+  "date": "2007-02-27"
+ },
+ {
+  "row": 2167,
+  "event": "deploy",
+  "fix": "recalibrate",
+  "tests": [
+   {
+    "fix": "recalibrate",
+    "error_ok": true,
+    "error_upper": -0.3131,
+    "coverage_ok": true,
+    "coverage_lower": 0.848
+   }
+  ],
+  "date": "2007-11-19"
+ },
+ {
+  "row": 2428,
+  "event": "alarm",
+  "signal": "errors up",
+  "date": "2008-12-02"
+ },
+ {
+  "row": 2613,
+  "event": "deploy",
+  "fix": "recalibrate",
+  "tests": [
+   {
+    "fix": "recalibrate",
+    "error_ok": true,
+    "error_upper": -0.3888,
+    "coverage_ok": true,
+    "coverage_lower": 0.97
+   }
+  ],
+  "date": "2009-08-27"
+ },
+ {
+  "row": 2616,
+  "event": "alarm",
+  "signal": "misses up",
+  "date": "2009-09-01"
+ },
+ {
+  "row": 2801,
+  "event": "deploy",
+  "fix": "recalibrate",
+  "tests": [
+   {
+    "fix": "recalibrate",
+    "error_ok": true,
+    "error_upper": -0.1245,
+    "coverage_ok": true,
+    "coverage_lower": 0.824
+   }
+  ],
+  "date": "2010-05-27"
+ },
+ {
+  "row": 3707,
+  "event": "alarm",
+  "signal": "misses up",
+  "date": "2014-01-02"
+ },
+ {
+  "row": 3892,
+  "event": "deploy",
+  "fix": "recalibrate",
+  "tests": [
+   {
+    "fix": "recalibrate",
+    "error_ok": true,
+    "error_upper": -0.1468,
+    "coverage_ok": true,
+    "coverage_lower": 0.911
+   }
+  ],
+  "date": "2014-09-26"
+ },
+ {
+  "row": 3948,
+  "event": "alarm",
+  "signal": "errors up",
+  "date": "2014-12-16"
+ },
+ {
+  "row": 4133,
+  "event": "deploy",
+  "fix": "recalibrate",
+  "tests": [
+   {
+    "fix": "recalibrate",
+    "error_ok": true,
+    "error_upper": -0.1078,
+    "coverage_ok": true,
+    "coverage_lower": 0.86
+   }
+  ],
+  "date": "2015-09-11"
+ },
+ {
+  "row": 4740,
+  "event": "alarm",
+  "signal": "errors up",
+  "date": "2018-02-08"
+ },
+ {
+  "row": 4925,
+  "event": "deploy",
+  "fix": "recalibrate",
+  "tests": [
+   {
+    "fix": "recalibrate",
+    "error_ok": true,
+    "error_upper": -0.022,
+    "coverage_ok": true,
+    "coverage_lower": 0.885
+   }
+  ],
+  "date": "2018-11-01"
+ }
+]
