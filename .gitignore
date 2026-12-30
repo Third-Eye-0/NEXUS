@@ -6,3 +6,4 @@ private/
 results/**/parts/
 *.aux
 *.log
+data_cache/

@@ -1,0 +1,18 @@
+{
+ "source": "GSPC_2026-12-30.csv",
+ "rows": 5031,
+ "first": "1999-01-04",
+ "last": "2018-12-31",
+ "missing": 0,
+ "impossible": 0,
+ "repeated": 0,
+ "high_equals_low": [],
+ "close_outside_range": 0,
+ "longest_gap_days": 7,
+ "longest_gap_ends": "2001-09-17",
+ "used": 5031,
+ "train": 1256,
+ "calibration": 252,
+ "reference": 251,
+ "online": 3020
+}

@@ -1,0 +1,12 @@
+# Choice of the stock network. Train 2000-2003, compare on 2004. Nothing from 2005 or later is used.
+name: stock_network
+train: ["2000-01-01", "2004-01-01"]
+compare: ["2004-01-01", "2005-01-01"]
+seeds: 5
+designs:
+  mlp_single:             {kind: mlp, members: 1}
+  mlp_ensemble:           {kind: mlp, members: 5}
+  residual:               {kind: residual, members: 5}
+  residual_slow_line:     {kind: residual, members: 5, skip_lr: 0.1}
+  residual_strong_decay:  {kind: residual, members: 5, skip_lr: 0.1, wd: 1.0}
+  residual_slow_training: {kind: residual, members: 5, skip_lr: 0.1, wd: 1.0, lr: 0.0005}
