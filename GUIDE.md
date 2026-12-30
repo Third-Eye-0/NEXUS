@@ -35,13 +35,13 @@ python -m pytest -q
 python experiments/example_run.py
 ```
 
-Correct: all tests pass (`66 passed`), and the second command prints a decision log and writes `results/figures/example_run.png`. In the log, an alarm comes shortly after time 2800, recalibration is rejected (`"error_ok": false`) and `fine_tune` is deployed.
+Correct: all tests pass (`67 passed`), and the second command prints a decision log and writes `results/figures/example_run.png`. In the log, an alarm comes shortly after time 2800, recalibration is rejected (`"error_ok": false`) and `fine_tune` is deployed.
 
 ## 3. Running the studies
 
 | What | Command | Time | Output |
 |---|---|---|---|
-| Tests | `python -m pytest -q` | 30 s | `66 passed` |
+| Tests | `python -m pytest -q` | 30 s | `67 passed` |
 | One simulated run | `python experiments/example_run.py` | 5 s | `results/example_run/`, `results/figures/example_run.png` |
 | Monitoring study | `python experiments/run_monitoring.py configs/monitoring.yaml` | 12 min | `results/monitoring/` |
 | Study of the tests | `python experiments/run_tests_study.py configs/tests_study.yaml` | 4 min | `results/tests_study/` |

@@ -1,4 +1,4 @@
-"""Phase 7: every policy on S&P 500 volatility.
+"""Every policy on S&P 500 volatility.
 
     python experiments/run_stock.py configs/stock_dev.yaml
 

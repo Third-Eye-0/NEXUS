@@ -20,7 +20,7 @@ def title(s, n):
 
 
 def test_level():
-    """Phase 4: false acceptance at the edge of H0."""
+    """False acceptance at the edge of H0."""
     t = pd.read_csv(RESULTS / "tests_study" / "summary.csv")
     t = t[(t.bound == "percentile") & t.truth.isin([1.10, 0.85]) & (t.block_multiple == 1)]
     rows = [("coverage", "Coverage test"), ("error_low", "Error test, slope too low"), ("error_high", "Error test, slope too high")]
@@ -48,7 +48,7 @@ def test_level():
 
 
 def monitoring():
-    """Phase 3: achieved average run length for several bootstrap blocks."""
+    """Achieved average run length for several bootstrap blocks."""
     t = pd.read_csv(RESULTS / "monitoring" / "summary.csv")
     t = t[t.scenario == "S0"]
     fig, axes = new_figure(1, 2, (9, 3.3), sharey=True)
@@ -85,15 +85,14 @@ def policy_dots(folder, metric, name, xlabel, reference=None):
 
 def acceptance(folder):
     """How often truly adequate and truly inadequate candidates pass, by |V|."""
-    d = pd.read_csv(RESULTS / folder / "decisions.csv.gz")
-    d = d[d.block_multiple == 1]
+    t = pd.read_csv(RESULTS / folder / "tables" / "acceptance_overall.csv")
     fig, axes = new_figure(2, 2, (9, 6), sharex=True, sharey="row")
     for c, noise in enumerate(("gaussian", "garch")):
         for r, adequate in enumerate((True, False)):
             ax = axes[r, c]
             for kind, col, mark in (("iid", ORANGE, "o"), ("block", BLUE, "s")):
-                g = d[(d.noise == noise) & (d.adequate == adequate) & (d.kind == kind)].groupby("n_val").accepted.agg(["mean", "count"])
-                ax.errorbar(g.index, g["mean"], 2 * np.sqrt(g["mean"] * (1 - g["mean"]) / g["count"]), c=col, marker=mark, ms=5, label=kind)
+                g = t[(t.noise == noise) & (t.group == ("adequate" if adequate else "inadequate")) & (t.version == kind + "1")]
+                ax.errorbar(g.n_val, g.rate, 2 * g.se, c=col, marker=mark, ms=5, label=kind)
             ax.set_xscale("log")
             ax.set_xticks([100, 200, 400, 800], ["100", "200", "400", "800"])
             ax.minorticks_off()

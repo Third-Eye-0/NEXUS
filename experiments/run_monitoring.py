@@ -1,4 +1,4 @@
-"""Phase 3: does the monitor keep its false alarm rate, and how fast does it detect each change?
+"""Does the monitor keep its false alarm rate, and how fast does it detect each change?
 The change happens right after the reference block, so the first alarm time is the delay."""
 import sys
 import numpy as np

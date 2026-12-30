@@ -156,7 +156,7 @@ NEXUS block & \res{stock/2019 onwards/nexus_block/rmse}{0.862} & \res{stock/2019
 
 A linear regression on the 1-, 5- and 22-day means \cite{corsi}, refitted every year, reaches an RMSE of \res{linear/2019 onwards/har_yearly/rmse}{0.863}, the same as NEXUS (\res{stock/2019 onwards/nexus_block/rmse}{0.862}). The network adds little here.
 
-The comparison of the block and iid versions is not robust. In the main run block is better ($p=\res{dm/2019 onwards/nexus_iid/interval score/p}{0.0002}$); with $\delta_C=0.05$ the sign changes ($p=\res{sens_margin_dm/2019 onwards/nexus_iid/interval score/p}{0.008}$). There are only about a dozen alarms per run, so single decisions dominate.
+The comparison of the block and iid versions is not robust. In the main run block is better ($p=\res{dm/2019 onwards/nexus_iid/interval score/p}{0.0002}$); in a check made after the main result was known, with $\delta_C=0.05$, the sign changes ($p=\res{sens_margin_dm/2019 onwards/nexus_iid/interval score/p}{0.008}$). There are only about a dozen alarms per run, so single decisions dominate.
 
 \section{Limitations}
 NEXUS reacts to change and cannot predict it. It needs many observations after an alarm: 185 trading days, and 125 more for the new reference block. A second change in that time misleads the tests; the alarm of August 2019, whose validation set ended in the crash of 2020, is an example. Volatility is measured by a proxy. Block bootstrap tests are approximate in small samples and,

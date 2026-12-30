@@ -95,7 +95,7 @@ The first command after the installation runs all checks, the second shows one a
 - [MANUAL.md](MANUAL.md): what every file does, and where to change things
 - [docs/paper/paper.pdf](docs/paper/paper.pdf): paper draft
 - [docs/THEORY.md](docs/THEORY.md): proof and the effect of dependence
-- [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md): findings, weak points and the choices behind them
+- [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md): findings and weak points
 
 ## What is where
 

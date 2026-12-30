@@ -1,4 +1,4 @@
-# Phase 4: the two tests alone. First value of each list is exactly the edge of H0.
+# The two tests alone. First value of each list is exactly the edge of H0.
 name: tests_study
 chunks: 40           # repetitions = chunks * chunk_size
 chunk_size: 100

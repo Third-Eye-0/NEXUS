@@ -83,8 +83,8 @@ Empty. They make the folders importable packages.
 
 | File | Purpose |
 |---|---|
-| `configs/monitoring.yaml` | phase 3: false alarm rate and delay |
-| `configs/tests_study.yaml` | phase 4: the tests at the edge of H0 |
+| `configs/monitoring.yaml` | false alarm rate and delay |
+| `configs/tests_study.yaml` | the tests at the edge of H0 |
 | `configs/sim_pilot.yaml` | pilot, 20 repetitions |
 | `configs/sim_final.yaml` | final simulation, 500 repetitions, frozen |
 | `configs/sim_rolling.yaml` | sensitivity: retraining on a rolling window |
@@ -126,7 +126,7 @@ Without `common.py` no script runs. Each other script can be removed without bre
 | `tests/test_tests_stat.py` | blocks, exact centre, binomial bound, level under independence, why persistence is a bad benchmark |
 | `tests/test_metrics.py` | interval score by hand, long-run variance, Diebold-Mariano, delay |
 | `tests/test_controller.py` | **no look-ahead** for all nine policies, timetable, `V` never used to build candidates, cost |
-| `tests/test_stocks.py` | Parkinson formula, cleaning, **no look-ahead** from prices to decisions |
+| `tests/test_stocks.py` | Parkinson formula, cleaning, **no look-ahead** from prices to decisions, tables for short periods |
 
 ## `docs/` and files in the main folder
 

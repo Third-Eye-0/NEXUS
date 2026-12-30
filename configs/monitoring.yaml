@@ -1,4 +1,4 @@
-# Phase 3: false alarm rate without a change, detection delay with one. Development seeds.
+# False alarm rate without a change, detection delay with one. Development seeds.
 name: monitoring
 reps: 300
 first_seed: 5000

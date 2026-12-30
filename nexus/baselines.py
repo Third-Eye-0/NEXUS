@@ -83,7 +83,7 @@ def run_aci(model, X, y, i_cal, i_ref, i_on, cfg):
     for i in range(i_on, len(y)):
         past = np.sort(s[i - w:i])
         rank = int(np.ceil((w + 1) * (1 - a)))
-        q = 1.5 * past[-1] if rank > w else 0.0 if rank < 1 else past[rank - 1]    # capped, see D8
+        q = 1.5 * past[-1] if rank > w else 0.0 if rank < 1 else past[rank - 1]    # an infinite interval is capped
         lo[i], hi[i] = mu[i] - q * ps[i], mu[i] + q * ps[i]
         a += cfg.aci_gamma * (alpha - (s[i] > q))
     return dict(mu=mu, lo=lo, hi=hi)

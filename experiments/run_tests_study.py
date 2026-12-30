@@ -1,4 +1,4 @@
-"""Phase 4: false acceptance at the edge of H0, and power, for iid and block versions.
+"""False acceptance at the edge of H0, and power, for iid and block versions.
 
 Error test: truth y_t = 0.9 y_{t-1} + e_t, benchmark = truth, candidate = truth + a * y_{t-1}.
 Its MSE ratio is exactly 1 + a^2 Var(y), because e_t is uncorrelated with y_{t-1}.

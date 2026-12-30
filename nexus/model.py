@@ -141,7 +141,8 @@ class Forecaster:
 
     def fine_tune(self, X, y):
         """A copy in which only the last hidden layer and the output layer(s) are updated.
-        A small penalty keeps the weights near the old ones, because the new sample is small."""
+        A small penalty keeps the weights near the old ones, because the new sample is small.
+        The networks stay in evaluation mode, so dropout is off here."""
         new = copy.deepcopy(self)
         x, t = new._inputs(X), new._targets(y)
         for m, net in enumerate(new.nets):

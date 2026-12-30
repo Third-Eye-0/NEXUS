@@ -14,6 +14,7 @@ from nexus.metrics import diebold_mariano, interval_score, rolling_coverage
 from nexus.tests_stat import block_indices
 
 BLOCK = 22      # one trading month
+WINDOW = 126    # half a year, for the worst rolling coverage
 REPS = 2000
 
 
@@ -26,7 +27,7 @@ def daily_losses(p):
 
 def metric_rows(name, losses, preds):
     n = len(losses["sq"])
-    idx = block_indices(n, n, BLOCK, REPS, np.random.default_rng(0))
+    idx = block_indices(n, n, min(BLOCK, n), REPS, np.random.default_rng(0))
     rows = []
     for policy in losses["sq"].columns:
         row = dict(period=name, policy=policy, days=n)
@@ -36,7 +37,7 @@ def metric_rows(name, losses, preds):
             low, high = np.quantile(f(x[idx].mean(1)), [0.025, 0.975])
             row.update({label: f(x.mean()), label + "_low": low, label + "_high": high})
         one = preds[preds.policy == policy].groupby("seed")
-        worst = [rolling_coverage(((g.y >= g.lo) & (g.y <= g.hi)).to_numpy(float), 126).min() for _, g in one]
+        worst = [rolling_coverage(((g.y >= g.lo) & (g.y <= g.hi)).to_numpy(float), min(WINDOW, n)).min() for _, g in one]
         seeds = [interval_score(g.y, g.lo, g.hi).mean() for _, g in one]
         rows.append({**row, "worst_126_day_coverage": np.mean(worst), "interval_score_seed_sd": np.std(seeds, ddof=1)})
     return rows

@@ -19,7 +19,8 @@ def test_bootstrap_centre_is_exact():
 
 
 def test_block_bootstrap_sees_dependence():
-    """Long-run sd of the mean of an AR(1) with phi 0.5 is twice the naive sd... times sqrt(1-phi^2)."""
+    """AR(1), phi 0.5: the true standard error of the mean is 1/(1-phi)/sqrt(n), 1.73 times the naive one.
+    The iid bootstrap finds the naive value, the block bootstrap the true one."""
     r, n = np.random.default_rng(0), 5000
     x = np.zeros(n)
     for t in range(1, n):

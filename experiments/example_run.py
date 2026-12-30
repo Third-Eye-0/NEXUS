@@ -1,4 +1,4 @@
-"""Phase 5: one annotated NEXUS run -> results/example_run/{log.json, example_run.png}.
+"""One annotated NEXUS run -> results/example_run/{log.json, example_run.png}.
 The seed is the first development seed whose first alarm comes after the change; it is an illustration."""
 import json
 import numpy as np

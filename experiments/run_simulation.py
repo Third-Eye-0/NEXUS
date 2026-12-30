@@ -1,4 +1,4 @@
-"""Phase 6: every policy on every scenario, plus the decision study.
+"""Every policy on every scenario, plus the decision study.
 
     python experiments/run_simulation.py configs/sim_pilot.yaml
 

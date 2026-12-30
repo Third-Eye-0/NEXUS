@@ -1,3 +1,5 @@
+import sys
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from nexus.baselines import run_policy
@@ -56,3 +58,13 @@ def test_no_look_ahead_from_prices_to_decisions():
         assert past[0] == past[1]
         alarms += sum(e[0] == "alarm" for e in past[0])
     assert alarms > 0
+
+
+def test_tables_work_for_a_period_shorter_than_the_rolling_window():
+    """With fewer than 126 days (or fewer than one 22-day block) the tables must not crash."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
+    from stock_tables import daily_losses, metric_rows
+    for days in (60, 15):
+        p = pd.DataFrame(dict(date=[f"2020-{i:03d}" for i in range(days)], y=0.0, mu=0.5, lo=-1.0, hi=1.0, policy="never", seed=0))
+        row = metric_rows("short", daily_losses(p), p)[0]
+        assert row["days"] == days and row["coverage"] == 1 and row["worst_126_day_coverage"] == 1 and np.isclose(row["rmse"], 0.5)
