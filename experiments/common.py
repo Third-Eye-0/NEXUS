@@ -50,7 +50,7 @@ def run_parallel(function, tasks, parts, workers=None):
         jobs = {pool.submit(function, **t): t["name"] for t in todo}
         for i, job in enumerate(as_completed(jobs), 1):
             out = parts / f"{jobs[job]}.json"
-            out.with_suffix(".tmp").write_text(json.dumps(job.result()))
+            out.with_suffix(".tmp").write_text(json.dumps(job.result(), default=lambda v: v.item()))
             out.with_suffix(".tmp").rename(out)          # rename is atomic: no half-written files
             if i % max(1, len(todo) // 20) == 0:
                 took = time.time() - start

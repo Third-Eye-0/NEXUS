@@ -1,0 +1,79 @@
+{
+ "scenario": "S4",
+ "seed": 1,
+ "change": 2800,
+ "events": [
+  {
+   "event": "alarm",
+   "row": 2801,
+   "signal": "errors up"
+  },
+  {
+   "event": "deploy",
+   "row": 3511,
+   "start": 2802,
+   "fix": "fine_tune",
+   "q": 1.7196836213999724,
+   "tests": [
+    {
+     "fix": "recalibrate",
+     "q": 2.141913962500044,
+     "error_ok": false,
+     "error_upper": 0.6556419627783384,
+     "coverage_ok": true,
+     "coverage_lower": 0.8670992366412213,
+     "coverage_method": "block",
+     "accepted": false
+    },
+    {
+     "fix": "fine_tune",
+     "q": 1.7196836213999724,
+     "error_ok": true,
+     "error_upper": -0.08260530088685858,
+     "coverage_ok": true,
+     "coverage_lower": 0.8898346055979643,
+     "coverage_method": "block",
+     "accepted": true
+    }
+   ],
+   "cost": 12000,
+   "before_q": 1.6130011335387908
+  },
+  {
+   "event": "reference",
+   "row": 4011,
+   "threshold": 12.045369285202801
+  },
+  {
+   "event": "alarm",
+   "row": 4412,
+   "signal": "errors up"
+  },
+  {
+   "event": "deploy",
+   "row": 5122,
+   "start": 4413,
+   "fix": "recalibrate",
+   "q": 1.6538698372640905,
+   "tests": [
+    {
+     "fix": "recalibrate",
+     "q": 1.6538698372640905,
+     "error_ok": true,
+     "error_upper": -0.08292603839410313,
+     "coverage_ok": true,
+     "coverage_lower": 0.8856488549618321,
+     "coverage_method": "block",
+     "accepted": true
+    }
+   ],
+   "cost": 0,
+   "before_q": 1.7196836213999724
+  },
+  {
+   "event": "reference",
+   "row": 5622,
+   "threshold": 11.698296776277008
+  }
+ ]
+}

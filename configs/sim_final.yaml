@@ -1,0 +1,14 @@
+# FROZEN before the run. 500 repetitions per setting on seeds never used before (10000-10499).
+name: sim_final
+reps: 500
+first_seed: 10000
+settings: [[S0, gaussian], [S1, gaussian], [S2, gaussian], [S3, gaussian], [S4, gaussian], [S5, gaussian], [S6, gaussian],
+           [S0, garch], [S1, garch], [S4, garch]]
+policies: [never, schedule, recalibrate, fine_tune, retrain, aci, davis, nexus_iid, nexus_block]
+data: {n_train: 1500, n_cal: 500, n_ref: 500, n_stable: 300, n_after: 3000, ramp: 1000, n_truth: 50000}
+controller: {alpha: 0.10, margin_err: 0.10, margin_cov: 0.05, level: 0.90, n_fit: 200, n_ucal: 100, gap: 10, n_val: 400,
+             n_ref: 500, n_recal: 200, retrain_data: post_only, window: 1500, every: 1000, cusum_k: 0.25, arl: 1000,
+             aci_gamma: 0.005, boot_reps: 1000}
+model: {kind: mlp, members: 1, hidden: 32, lr: 0.002, wd: 0.01, epochs: 150, patience: 15,
+        ft_epochs: 60, ft_lr: 0.001, ft_stay_close: 0.01}
+decision_study: {delay: 50, n_val: [100, 200, 400, 800], block_multiples: [1, 2, 4]}
