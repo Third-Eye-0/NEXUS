@@ -17,11 +17,11 @@ flowchart LR
     A[Forecast with a<br/>90% interval] --> B[Watch the errors]
     B -- all normal --> A
     B -- alarm --> C[Collect new data]
-    C --> D{1. Recalibrate:<br/>passes both tests?}
+    C --> D{Step 1, recalibrate:<br/>passes both tests?}
     D -- yes --> G[Use it]
-    D -- no --> E{2. Fine-tune:<br/>passes both tests?}
+    D -- no --> E{Step 2, fine-tune:<br/>passes both tests?}
     E -- yes --> G
-    E -- no --> F[3. Retrain] --> G
+    E -- no --> F[Step 3, retrain] --> G
     G --> A
 ```
 

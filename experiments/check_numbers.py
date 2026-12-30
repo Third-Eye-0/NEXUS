@@ -4,7 +4,7 @@ A tag names a table, a row and a column:   sim/S4/gaussian/nexus_block/interval_
 LaTeX:     \\res{tag}{4.57}            Markdown:  4.57<!--tag-->
 Add |pct, |k or |M to a tag when the text shows a percentage, thousands or millions, |abs for size only.
 
-    python experiments/check_numbers.py            checks README, reports, the paper and the private PDF source"""
+    python experiments/check_numbers.py            checks README, reports, the paper and local notes"""
 import re
 import sys
 from functools import lru_cache
