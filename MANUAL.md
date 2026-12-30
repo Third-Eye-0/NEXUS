@@ -140,7 +140,6 @@ Without `common.py` no script runs. Each other script can be removed without bre
 | `pytest.ini` | tells pytest to use `tests/` only |
 | `.gitignore` | what git ignores: environment, raw data, local files, partial results |
 | `docs/PROGRESS.md` | status of each phase |
-| `docs/DECISIONS.md` | every decision and its reason |
 | `docs/NOTES.md` | short notes on each statistical module |
 | `docs/THEORY.md` | the proof, and why dependence matters |
 | `docs/FINAL_REPORT.md` | what was built and found, and what to check first |

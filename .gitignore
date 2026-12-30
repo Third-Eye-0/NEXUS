@@ -1,9 +1,22 @@
+# Python environment and caches
 .venv/
 __pycache__/
 .pytest_cache/
+
+# macOS
 .DS_Store
-private/
-results/**/parts/
+
+# LaTeX by-products
 *.aux
 *.log
+
+# downloaded prices and partial results (rebuilt by the scripts)
 data_cache/
+results/**/parts/
+
+# local notes and working files
+private/
+/CLA*.md
+/.cla*/
+/*prompt.md
+/docs/DECISIONS.md

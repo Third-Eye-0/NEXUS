@@ -34,7 +34,7 @@ def bootstrap_deviations(x, block, reps, seed):
 def _tail(dev, p, bound):
     """How far the confidence bound lies from the estimate, at tail probability p.
     percentile: the p-quantile of the deviations. basic: minus the opposite quantile.
-    They agree for symmetric data; for skewed means the basic one is too short here (D13)."""
+    They agree for symmetric data; for skewed means the basic one is too short here."""
     return np.quantile(dev, p) if bound == "percentile" else -np.quantile(dev, 1 - p)
 
 

@@ -35,7 +35,7 @@ TABLES = {   # name: (file, columns that identify a row)
     "sens_margin_dm": ("stock_sens_margin/tables/dm_tests.csv", ["period", "against", "loss"]),
 }
 SCALE = {"pct": 100, "k": 1e-3, "M": 1e-6}
-DOCUMENTS = ["README.md", "docs/FINAL_REPORT.md", "docs/DECISIONS.md", "docs/paper/paper.tex", "private/NEXUS_explained.tex",
+DOCUMENTS = ["README.md", "docs/FINAL_REPORT.md", "docs/paper/paper.tex", "private/NEXUS_explained.tex",
              *[str(p.relative_to(ROOT)) for p in sorted((ROOT / "private").glob("ch*.tex"))]]
 
 

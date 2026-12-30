@@ -30,7 +30,7 @@ def average_run_length(top, h):
 class Monitor:
     """S = max(0, S + z - k) for errors up, misses up and errors down. One shared threshold.
     The default bootstrap block is a tenth of the reference block: shorter blocks break up
-    volatility clusters and make the threshold too low (see docs/DECISIONS.md, D12)."""
+    volatility clusters and make the threshold too low."""
 
     def __init__(self, ref_scores, q, k=0.25, arl=1000, block=None, paths=300, seed=0):
         self.q, self.k = q, k

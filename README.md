@@ -95,7 +95,7 @@ The first command after the installation runs all checks, the second shows one a
 - [MANUAL.md](MANUAL.md): what every file does, and where to change things
 - [docs/paper/paper.pdf](docs/paper/paper.pdf): paper draft
 - [docs/THEORY.md](docs/THEORY.md): proof and the effect of dependence
-- [docs/DECISIONS.md](docs/DECISIONS.md): every choice and its reason
+- [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md): findings, weak points and the choices behind them
 
 ## What is where
 
@@ -105,7 +105,7 @@ The first command after the installation runs all checks, the second shows one a
 | `experiments/`, `configs/` | scripts and settings of every study |
 | `results/` | saved results, tables and figures |
 | `tests/` | automatic checks, including that no decision uses future data |
-| `docs/` | theory, decisions, report, paper |
+| `docs/` | theory, notes, report, paper |
 | `nexus_stock/` | the first version, kept as a record |
 
 ## Limitations

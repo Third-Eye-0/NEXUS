@@ -17,3 +17,10 @@ A controller around a small neural network (monitor, test, update), eight compet
 - "Block against iid" on stocks changes sign with the coverage margin. No conclusion.
 - The network is hardly better than a yearly refitted linear regression on stocks (RMSE 0.862<!--stock/2019 onwards/nexus_block/rmse--> and 0.863<!--linear/2019 onwards/har_yearly/rmse-->).
 - Windows and Linux commands in the guide are untested.
+
+## Choices a reader should know about
+- **Changed after development results, before the final runs:** the block length for the alarm threshold (a tenth of the reference block, because short blocks gave too many false alarms under GARCH noise) and the type of bootstrap bound (percentile instead of basic, because it was closer to the nominal level in most cases).
+- **Added after the final runs:** some summary tables (detection split by earlier false alarms, paired differences, acceptance by stage) and two stock sensitivity runs. The frozen settings and raw results did not change.
+- **Set by judgement:** the margins, 10% on error and 5 points on coverage (10 for stocks).
+- **Baselines:** "always recalibrate" and "always fine-tune" act as soon as the update data are complete, because they do no testing. Davis-style selection may also answer "no update" and is scored on that menu.
+- **Gradual change (S6):** a model is judged against the process as it is when the model is put into use.
