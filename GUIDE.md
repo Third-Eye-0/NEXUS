@@ -48,8 +48,8 @@ Correct: all tests pass (`66 passed`), and the second command prints a decision 
 | Simulation pilot | `python experiments/run_simulation.py configs/sim_pilot.yaml` | 80 s | `results/sim_pilot/` |
 | **Full simulation** | `python experiments/run_simulation.py configs/sim_final.yaml` | 35 min | `results/sim_final/` |
 | Rolling-window check | `python experiments/run_simulation.py configs/sim_rolling.yaml` | 8 min | `results/sim_rolling/` |
-| Choice of the stock network | `python experiments/choose_network.py configs/stock_network.yaml` | 1 min | `results/stock_network/` |
-| **Stock study** | `python experiments/run_stock.py configs/stock_final.yaml` | 2 min | `results/stock_final/` |
+| Choice of the stock network | `python experiments/choose_network.py configs/stock_network.yaml` | 30 s | `results/stock_network/` |
+| **Stock study** | `python experiments/run_stock.py configs/stock_final.yaml` | 1 to 2 min | `results/stock_final/` |
 | All figures | `python experiments/make_figures.py sim_final stock_final` | 10 s | `results/figures/` |
 
 **The saved results are in the project.** A command whose results already exist starts again if the folder `parts/` is missing, and then *overwrites* the saved files. To try things out, copy a config, change `name:` and run the copy.

@@ -1,0 +1,7 @@
+period,policy,alarms,cost,none,recalibrate,fine_tune,retrain
+2007-2018,retrain,7.8,161946.6,0.0,0.0,0.0,7.8
+2019 onwards,retrain,3.4,47269.8,0.0,0.0,0.0,2.6
+2007-2018,nexus_iid,8.0,56124.4,0.0,6.2,1.0,0.8
+2019 onwards,nexus_iid,4.4,45918.0,0.0,1.4,0.4,1.6
+2007-2018,nexus_block,8.0,71769.4,0.0,6.2,0.4,1.4
+2019 onwards,nexus_block,4.0,42020.4,0.0,1.4,0.4,1.2
