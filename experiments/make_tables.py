@@ -92,6 +92,25 @@ def detection(runs):
     return out.reset_index()
 
 
+def stages(dep):
+    """Inside the loop (NEXUS block): how often was a candidate inadequate, and how often was it then accepted?
+    Stage 2 (fine-tuning) is only reached when recalibration was rejected."""
+    rows = []
+    d = dep[dep.policy == "nexus_block"]
+    for noise, g in d.groupby("noise", sort=False):
+        unit = g.scenario + g.seed.astype(str)
+        yes = lambda c: g[c].astype(str).isin(["True", "1.0", "1"])
+        for stage, reached in (("recalibrate", pd.Series(True, g.index)), ("fine_tune", ~yes("recalibrate_accepted"))):
+            bad = reached & ~yes(stage + "_adequate")
+            r = cluster_rate(yes(stage + "_accepted"), bad, unit)
+            rows.append(dict(noise=noise, stage=stage, reached=int(reached.sum()), inadequate=int(bad.sum()), accepted=r["rate"], accepted_se=r["se"]))
+        bad_any = ~yes("recalibrate_adequate") | ~yes("fine_tune_adequate")
+        rows.append(dict(noise=noise, stage="any", reached=len(g), inadequate=int(bad_any.sum()), accepted=np.nan, accepted_se=np.nan))
+    out = pd.DataFrame(rows)
+    out["inadequate_share"] = out.inadequate / out.reached
+    return out
+
+
 def acceptance_overall(dec):
     """Acceptance pooled over scenarios. 'near' = inadequate, but by a small amount: MSE ratio below 1.25
     and coverage above 0.80. Those are the hard cases; far-off candidates are easy to reject."""
@@ -121,7 +140,7 @@ if __name__ == "__main__":
     folder = RESULTS / sys.argv[1]
     (folder / "tables").mkdir(exist_ok=True)
     runs, dep = pd.read_csv(folder / "runs.csv.gz"), pd.read_csv(folder / "deployments.csv.gz")
-    tables = dict(policies=policy_table(runs), decision_quality=decision_quality(dep), overall=overall(dep), detection=detection(runs), paired=paired(runs))
+    tables = dict(policies=policy_table(runs), decision_quality=decision_quality(dep), overall=overall(dep), detection=detection(runs), paired=paired(runs), stages=stages(dep))
     if (folder / "decisions.csv.gz").exists():
         dec = pd.read_csv(folder / "decisions.csv.gz")
         tables.update(acceptance=acceptance(dec), acceptance_overall=acceptance_overall(dec))

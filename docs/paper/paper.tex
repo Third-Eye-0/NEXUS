@@ -1,0 +1,186 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\usepackage[skip=6pt]{caption}
+\graphicspath{{../../results/figures/}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\res}[2]{#2}% tagged result, compared with the saved file by experiments/check_numbers.py
+\newcommand{\Prob}{\mathbb{P}}\newcommand{\E}{\mathbb{E}}\newcommand{\Var}{\mathrm{Var}}
+\emergencystretch=2em
+\title{Can statistical tests choose the cheapest sufficient model update?\\ \large Test-based updating of neural forecasters under distribution shift and time dependence}
+\author{Draft}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+When a deployed forecasting model degrades, it can be recalibrated, fine-tuned or retrained. We study a controller, NEXUS, that monitors a neural network with CUSUM statistics and, after an alarm, deploys the cheapest update that passes two
+non-inferiority tests, one on forecast error and one on interval coverage. If each test has level $\alpha/2$, the probability of deploying an inadequate cheap update is at most $\alpha$ per alarm. We ask whether the tests keep their level when the data are
+dependent. With independent data they nearly do. With GARCH noise a nominal 5\% coverage test at the edge of its null hypothesis accepts in \res{level/percentile/coverage/0.85/garch/400/iid/1/rate|pct}{26}\% of cases, and a moving block bootstrap only reduces this to
+\res{level/percentile/coverage/0.85/garch/400/block/1/rate|pct}{23}\%. The error test is conservative or liberal depending on the sign of the model error, which we explain with an exact calculation. In 5{,}000 simulated series the controller deployed an inadequate cheap update at
+\res{overall/all alarms/gaussian/nexus_block/inadequate_deployed|pct}{0.5}\% (Gaussian) and \res{overall/all alarms/garch/nexus_block/inadequate_deployed|pct}{3.6}\% (GARCH) of the alarms and trained less than a policy that always retrains. It did not have the best interval score in any setting. On S\&P 500 volatility from 2019 on,
+retraining after every alarm was more accurate and NEXUS could not be distinguished from adaptive conformal inference.
+\end{abstract}
+
+\section{Introduction}
+Models in use meet data that differ from their training data. The usual answers are to retrain on a schedule or to retrain when performance drops. Both ignore that a smaller repair may be enough. A smaller repair is cheaper, needs fewer new observations, and changes less in a system that others depend on.
+But ``enough'' has to be decided from few recent observations, and in time series these are dependent.
+
+We ask: \emph{can formal tests choose the cheapest sufficient update, and are these tests trustworthy when the data are dependent over time?} To answer it we build a complete but simple controller around a small network and measure two things separately: the behaviour of the tests alone, exactly at the edge of their null hypotheses, and the
+behaviour of the whole loop against eight other policies.
+
+Our contributions are (i) a combination of monitoring, conformal intervals and non-inferiority tests on error \emph{and} coverage, with a short proof of what the decision rule controls; (ii) a simulation study of the level and power of these tests under dependence, with an exact explanation of a directional effect; and
+(iii) an evaluation with frozen settings in which we report where the method loses.
+
+\section{Related work}
+Choosing the simplest adequate update is an established idea in clinical prediction. Vergouwe et al.\ \cite{vergouwe} proposed a closed testing procedure that moves from the original model over recalibration to full revision. Davis et al.\ \cite{davis} proposed a bootstrap-based selection for parametric and nonparametric
+models with binary outcomes. Both ask whether a larger update is significantly better. We instead require evidence that the small update is \emph{good enough}, and add monitoring, prediction intervals and serial dependence. One of our baselines is adapted from \cite{davis} to a continuous outcome; it is not their exact method.
+
+Conformal prediction gives distribution-free intervals for exchangeable data \cite{vovk}. Adaptive conformal inference (ACI) \cite{gibbs} drops exchangeability by adjusting the working error rate online and guarantees long-run coverage. It never changes the forecast itself. Our monitor uses CUSUM statistics \cite{page}, and the block bootstrap for
+dependent data goes back to K\"unsch \cite{kunsch}.
+
+\section{Method}
+\paragraph{Forecaster.} A network with two hidden layers of 32 units outputs a mean $\mu_t$ and a scale $\sigma_t$ and is trained with the Gaussian likelihood. With scores $s_t=|y_t-\mu_t|/\sigma_t$ on a calibration block of $n$ points, $q$ is the $\lceil 0.9(n+1)\rceil$-th smallest score and the interval is $\mu_t\pm q\,\sigma_t$.
+
+\paragraph{Monitoring.} From a reference block we standardise two signals, the squared standardised error and the indicator of a miss. Three one-sided CUSUM sums $S_t=\max(0,S_{t-1}+z_t-0.25)$ watch for larger errors, more misses and smaller errors. A common threshold is set with a moving block bootstrap of the reference block so that
+the joint average run length without change is about 1{,}000 steps (500 days for stocks).
+
+\paragraph{Update.} After an alarm the controller waits for new data and splits them in time order into an update set $U$, a gap, and a validation set $V$. In the simulations $|U|=200+100$, the gap is 10 and $|V|=400$; for stocks $50+30$, 5 and 100. The old model stays in use while data are collected, and this counts in all results.
+Candidates in order of cost are \emph{recalibration} (new $q$ from $U$), \emph{fine-tuning} (only the last layers, on the first part of $U$, new $q$ from the second) and \emph{retraining}. After a deployment a new reference block is collected.
+
+\paragraph{Tests.} Let $L^C$ and $L^B$ be the squared errors of a candidate and of a linear regression fitted on $U$. A candidate is \emph{adequate} if
+\[\E[L^C]<(1+\delta_E)\,\E[L^B]\qquad\text{and}\qquad \Prob(y\in\text{interval})>0.90-\delta_C,\]
+with $\delta_E=0.10$ and $\delta_C=0.05$ (stocks: $0.10$). Each statement is the alternative of a one-sided test at level $\alpha/2=0.05$. The error test compares the 95\% bootstrap percentile of the mean of $d_t=L^C_t-(1+\delta_E)L^B_t$ with zero. The coverage test compares a lower bound with the floor.
+\emph{NEXUS block} uses moving blocks of length $\lceil|V|^{1/3}\rceil$ for both; \emph{NEXUS iid} uses the ordinary bootstrap and the exact binomial bound. The first candidate that passes both tests is deployed. If none passes, the network is retrained without a test.
+
+The benchmark is refitted on new data on purpose. Persistence ($\hat y_t=y_{t-1}$) would be a bad yardstick, because a change can damage it as well, and an outdated model can then look better than before.
+
+\section{What the decision rule controls}
+\begin{theorem}
+Let $D$ be all data before $V$. Suppose that, given $D$, each single test accepts with probability at most $\alpha/2$ whenever its null hypothesis is true. Then the probability that an inadequate recalibrated or fine-tuned model is deployed at a given alarm is at most $\alpha$.
+\end{theorem}
+\begin{proof}
+Given $D$, the candidates are fixed functions, so their adequacy is not random. If candidate $j$ is inadequate, at least one of its two null hypotheses is true. Acceptance requires both tests to accept, so its probability is at most that of the test with the true null, $\alpha/2$ (the intersection-union principle \cite{berger}). An inadequate cheap model is deployed
+only if this happens for candidate 1 or candidate 2, which by the union bound has probability at most $\alpha$. Average over $D$.
+\end{proof}
+The bound is per alarm, does not cover the retrained model, and is only as good as its assumption. For bootstrap tests the assumption is approximate.
+
+\paragraph{Dependence and the direction of the error.} Let $y_t=\phi y_{t-1}+e_t$ with independent $e_t\sim N(0,1)$, a benchmark equal to the truth and a candidate with slope $\phi+b$ exactly on the margin, $b^2\Var(y)=\delta_E$. Inserting the squared recursion $y_t^2=\phi^2y_{t-1}^2+2\phi y_{t-1}e_t+e_t^2$ into $\sum d_t$ gives, up to end terms,
+\[\sum_t d_t=2(\phi\delta_E-b)\sum_t y_{t-1}e_t,\qquad \omega^2=4(\phi\delta_E-b)^2\,\Var(y),\qquad \Var(d_t)=4\delta_E+4\delta_E^2 .\]
+The long-run variance $\omega^2$ depends on the \emph{sign} of $b$. For $\phi=0.9$ the standard deviation of a single $d_t$ is 0.663, while $\omega=0.220$ if the slope is too high and $\omega=1.045$ if it is too low. A test that ignores dependence is therefore extremely conservative in the first case and has level 0.148 in the second.
+A simulation that tries only one direction can wrongly conclude that the test is safe.
+
+\section{Simulations}
+\subsection{The tests alone}
+Figure~\ref{fig:level} shows the acceptance rate exactly at the edge of the null hypothesis (4{,}000 replications per point). With independent data and 400 points both versions are near 5\%: \res{level/percentile/coverage/0.85/independent/400/iid/1/rate|pct}{3.5}\% (iid) and \res{level/percentile/coverage/0.85/independent/400/block/1/rate|pct}{6.0}\% (block) for coverage.
+Under GARCH noise \cite{bollerslev} with persistence 0.95 the rates are \res{level/percentile/coverage/0.85/garch/400/iid/1/rate|pct}{26.1}\% and \res{level/percentile/coverage/0.85/garch/400/block/1/rate|pct}{23.1}\%: misses cluster, and blocks of 8 observations are much shorter than the clusters. The error test in the bad direction reaches
+\res{level/percentile/error_low/1.1/ar1/400/iid/1/rate|pct}{17.9}\% (iid) and \res{level/percentile/error_low/1.1/ar1/400/block/1/rate|pct}{14.8}\% (block) for the AR(1) process; in the other direction it is practically zero, as the calculation predicts.
+\begin{figure}[t]\centering\includegraphics[width=0.92\textwidth]{test_level.png}
+\caption{Acceptance rate of candidates exactly at the edge of the null hypothesis. Nominal level 5\%.}\label{fig:level}\end{figure}
+
+\subsection{The full loop}
+\paragraph{Design.} Series follow an AR(1) process and change once: not at all (S0), the noise standard deviation doubles (S1) or halves (S2), the mean shifts from 0 to 5 (S3), the lag coefficient falls from 0.9 to 0.2 (S4), the process becomes nonlinear (S5), or it changes gradually over 1{,}000 steps (S6). S0, S1 and S4 are repeated with GARCH noise. Each of the ten settings
+has 500 series with 3{,}000 steps after the change. Settings were committed to version control before the run, after a pilot on other seeds. The true adequacy of every candidate is evaluated on 50{,}000 separate points. Baselines are listed in Table~\ref{tab:score}; all alarm-based policies share the same monitor.
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{4.2pt}
+\caption{Mean interval score (lower is better, best in bold; in S0 with Gaussian noise, never updating and Davis-style do not differ beyond Monte Carlo error), 500 series per setting. The largest Monte Carlo standard error is 0.08.}\label{tab:score}
+\begin{tabular}{lrrrrrrrrrr}\toprule
+& \multicolumn{7}{c}{Gaussian noise} & \multicolumn{3}{c}{GARCH noise}\\
+& S0 & S1 & S2 & S3 & S4 & S5 & S6 & S0 & S1 & S4\\\midrule
+Never update & \res{sim/S0/gaussian/never/interval_score}{4.19} & \res{sim/S1/gaussian/never/interval_score}{12.92} & \res{sim/S2/gaussian/never/interval_score}{3.35} & \res{sim/S3/gaussian/never/interval_score}{5.39} & \res{sim/S4/gaussian/never/interval_score}{5.36} & \res{sim/S5/gaussian/never/interval_score}{4.94} & \res{sim/S6/gaussian/never/interval_score}{5.11} & \res{sim/S0/garch/never/interval_score}{4.32} & \res{sim/S1/garch/never/interval_score}{11.12} & \res{sim/S4/garch/never/interval_score}{5.56}\\
+Retrain on schedule & \res{sim/S0/gaussian/schedule/interval_score}{4.20} & \res{sim/S1/gaussian/schedule/interval_score}{9.69} & \res{sim/S2/gaussian/schedule/interval_score}{2.39} & \textbf{\res{sim/S3/gaussian/schedule/interval_score}{4.51}} & \res{sim/S4/gaussian/schedule/interval_score}{4.60} & \textbf{\res{sim/S5/gaussian/schedule/interval_score}{4.54}} & \res{sim/S6/gaussian/schedule/interval_score}{4.52} & \res{sim/S0/garch/schedule/interval_score}{4.35} & \textbf{\res{sim/S1/garch/schedule/interval_score}{9.60}} & \res{sim/S4/garch/schedule/interval_score}{4.74}\\
+Always recalibrate & \res{sim/S0/gaussian/recalibrate/interval_score}{4.19} & \res{sim/S1/gaussian/recalibrate/interval_score}{9.30} & \res{sim/S2/gaussian/recalibrate/interval_score}{2.40} & \res{sim/S3/gaussian/recalibrate/interval_score}{5.09} & \res{sim/S4/gaussian/recalibrate/interval_score}{5.16} & \res{sim/S5/gaussian/recalibrate/interval_score}{4.90} & \res{sim/S6/gaussian/recalibrate/interval_score}{4.97} & \res{sim/S0/garch/recalibrate/interval_score}{4.36} & \res{sim/S1/garch/recalibrate/interval_score}{10.14} & \res{sim/S4/garch/recalibrate/interval_score}{5.37}\\
+Always fine-tune & \res{sim/S0/gaussian/fine_tune/interval_score}{4.36} & \res{sim/S1/gaussian/fine_tune/interval_score}{9.80} & \res{sim/S2/gaussian/fine_tune/interval_score}{2.33} & \res{sim/S3/gaussian/fine_tune/interval_score}{4.74} & \res{sim/S4/gaussian/fine_tune/interval_score}{4.53} & \res{sim/S5/gaussian/fine_tune/interval_score}{4.63} & \textbf{\res{sim/S6/gaussian/fine_tune/interval_score}{4.44}} & \res{sim/S0/garch/fine_tune/interval_score}{4.67} & \res{sim/S1/garch/fine_tune/interval_score}{10.41} & \res{sim/S4/garch/fine_tune/interval_score}{4.79}\\
+Always retrain & \res{sim/S0/gaussian/retrain/interval_score}{4.24} & \res{sim/S1/gaussian/retrain/interval_score}{9.55} & \res{sim/S2/gaussian/retrain/interval_score}{2.40} & \res{sim/S3/gaussian/retrain/interval_score}{4.54} & \textbf{\res{sim/S4/gaussian/retrain/interval_score}{4.52}} & \res{sim/S5/gaussian/retrain/interval_score}{4.56} & \res{sim/S6/gaussian/retrain/interval_score}{4.54} & \res{sim/S0/garch/retrain/interval_score}{4.50} & \res{sim/S1/garch/retrain/interval_score}{9.75} & \textbf{\res{sim/S4/garch/retrain/interval_score}{4.73}}\\
+ACI & \res{sim/S0/gaussian/aci/interval_score}{4.20} & \textbf{\res{sim/S1/gaussian/aci/interval_score}{8.76}} & \textbf{\res{sim/S2/gaussian/aci/interval_score}{2.16}} & \res{sim/S3/gaussian/aci/interval_score}{5.01} & \res{sim/S4/gaussian/aci/interval_score}{5.13} & \res{sim/S5/gaussian/aci/interval_score}{4.91} & \res{sim/S6/gaussian/aci/interval_score}{4.94} & \textbf{\res{sim/S0/garch/aci/interval_score}{4.28}} & \res{sim/S1/garch/aci/interval_score}{10.04} & \res{sim/S4/garch/aci/interval_score}{5.23}\\
+Davis-style & \textbf{\res{sim/S0/gaussian/davis/interval_score}{4.19}} & \res{sim/S1/gaussian/davis/interval_score}{9.80} & \res{sim/S2/gaussian/davis/interval_score}{2.45} & \res{sim/S3/gaussian/davis/interval_score}{4.68} & \res{sim/S4/gaussian/davis/interval_score}{4.64} & \res{sim/S5/gaussian/davis/interval_score}{4.72} & \res{sim/S6/gaussian/davis/interval_score}{4.66} & \res{sim/S0/garch/davis/interval_score}{4.31} & \res{sim/S1/garch/davis/interval_score}{10.00} & \res{sim/S4/garch/davis/interval_score}{4.94}\\
+NEXUS iid & \res{sim/S0/gaussian/nexus_iid/interval_score}{4.21} & \res{sim/S1/gaussian/nexus_iid/interval_score}{9.74} & \res{sim/S2/gaussian/nexus_iid/interval_score}{2.56} & \res{sim/S3/gaussian/nexus_iid/interval_score}{4.55} & \res{sim/S4/gaussian/nexus_iid/interval_score}{4.56} & \res{sim/S5/gaussian/nexus_iid/interval_score}{4.67} & \res{sim/S6/gaussian/nexus_iid/interval_score}{4.61} & \res{sim/S0/garch/nexus_iid/interval_score}{4.43} & \res{sim/S1/garch/nexus_iid/interval_score}{10.04} & \res{sim/S4/garch/nexus_iid/interval_score}{4.82}\\
+NEXUS block & \res{sim/S0/gaussian/nexus_block/interval_score}{4.21} & \res{sim/S1/gaussian/nexus_block/interval_score}{9.72} & \res{sim/S2/gaussian/nexus_block/interval_score}{2.56} & \res{sim/S3/gaussian/nexus_block/interval_score}{4.55} & \res{sim/S4/gaussian/nexus_block/interval_score}{4.57} & \res{sim/S5/gaussian/nexus_block/interval_score}{4.68} & \res{sim/S6/gaussian/nexus_block/interval_score}{4.62} & \res{sim/S0/garch/nexus_block/interval_score}{4.43} & \res{sim/S1/garch/nexus_block/interval_score}{10.04} & \res{sim/S4/garch/nexus_block/interval_score}{4.82}\\
+\bottomrule\end{tabular}\end{table}
+
+\paragraph{Accuracy.} The interval score \cite{gneiting} adds the width and a penalty of $20$ times the distance for misses. NEXUS is best in no setting (Table~\ref{tab:score}). When only the noise level changes under Gaussian noise, ACI wins: the forecast is still right and only the width must adapt, which ACI does without waiting. When the conditional mean changes (S3--S6), ACI cannot repair the
+forecast, and NEXUS is better by \res{paired/S4/gaussian/interval_score/aci/diff|abs}{0.564} (standard error \res{paired/S4/gaussian/interval_score/aci/se}{0.007}) in S4. Always retraining is better than NEXUS in every setting with a change, by \res{paired/S3/gaussian/interval_score/retrain/diff}{0.013} (\res{paired/S3/gaussian/interval_score/retrain/se}{0.004}) in S3 and up to
+\res{paired/S1/garch/interval_score/retrain/diff}{0.289} (\res{paired/S1/garch/interval_score/retrain/se}{0.028}) in S1 with GARCH noise. In exchange NEXUS uses \res{paired/S2/gaussian/cost/retrain/ratio|pct}{17}\% to \res{paired/S4/gaussian/cost/retrain/ratio|pct}{84}\% of its training cost under Gaussian noise, counted as rows times passes.
+
+\begin{table}[t]\centering\small
+\caption{Decisions per alarm, pooled over settings, in percent (standard errors in brackets, clustered by series).}\label{tab:dec}
+\begin{tabular}{llrrr}\toprule
+Noise & Policy & Inadequate cheap & Cheap fix used when & Cheapest adequate\\
+& & model deployed & an adequate one exists & option chosen\\\midrule
+Gaussian & Always recalibrate & \res{overall/all alarms/gaussian/recalibrate/inadequate_deployed|pct}{45.4} (\res{overall/all alarms/gaussian/recalibrate/inadequate_deployed_se|pct}{0.8}) & \res{overall/all alarms/gaussian/recalibrate/cheap_fix_used_when_adequate_exists|pct}{100.0} (\res{overall/all alarms/gaussian/recalibrate/cheap_fix_used_when_adequate_exists_se|pct}{0.0}) & \res{overall/all alarms/gaussian/recalibrate/cheapest_adequate_chosen|pct}{54.6} (\res{overall/all alarms/gaussian/recalibrate/cheapest_adequate_chosen_se|pct}{0.8})\\
+ & Always fine-tune & \res{overall/all alarms/gaussian/fine_tune/inadequate_deployed|pct}{14.3} (\res{overall/all alarms/gaussian/fine_tune/inadequate_deployed_se|pct}{0.4}) & \res{overall/all alarms/gaussian/fine_tune/cheap_fix_used_when_adequate_exists|pct}{100.0} (\res{overall/all alarms/gaussian/fine_tune/cheap_fix_used_when_adequate_exists_se|pct}{0.0}) & \res{overall/all alarms/gaussian/fine_tune/cheapest_adequate_chosen|pct}{24.4} (\res{overall/all alarms/gaussian/fine_tune/cheapest_adequate_chosen_se|pct}{0.4})\\
+ & Davis-style & \res{overall/all alarms/gaussian/davis/inadequate_deployed|pct}{11.3} (\res{overall/all alarms/gaussian/davis/inadequate_deployed_se|pct}{0.4}) & \res{overall/all alarms/gaussian/davis/cheap_fix_used_when_adequate_exists|pct}{95.8} (\res{overall/all alarms/gaussian/davis/cheap_fix_used_when_adequate_exists_se|pct}{0.3}) & \res{overall/all alarms/gaussian/davis/cheapest_adequate_chosen|pct}{64.6} (\res{overall/all alarms/gaussian/davis/cheapest_adequate_chosen_se|pct}{0.6})\\
+ & NEXUS iid & \res{overall/all alarms/gaussian/nexus_iid/inadequate_deployed|pct}{0.4} (\res{overall/all alarms/gaussian/nexus_iid/inadequate_deployed_se|pct}{0.1}) & \res{overall/all alarms/gaussian/nexus_iid/cheap_fix_used_when_adequate_exists|pct}{80.4} (\res{overall/all alarms/gaussian/nexus_iid/cheap_fix_used_when_adequate_exists_se|pct}{0.5}) & \res{overall/all alarms/gaussian/nexus_iid/cheapest_adequate_chosen|pct}{69.9} (\res{overall/all alarms/gaussian/nexus_iid/cheapest_adequate_chosen_se|pct}{0.6})\\
+ & NEXUS block & \res{overall/all alarms/gaussian/nexus_block/inadequate_deployed|pct}{0.5} (\res{overall/all alarms/gaussian/nexus_block/inadequate_deployed_se|pct}{0.1}) & \res{overall/all alarms/gaussian/nexus_block/cheap_fix_used_when_adequate_exists|pct}{82.8} (\res{overall/all alarms/gaussian/nexus_block/cheap_fix_used_when_adequate_exists_se|pct}{0.5}) & \res{overall/all alarms/gaussian/nexus_block/cheapest_adequate_chosen|pct}{72.7} (\res{overall/all alarms/gaussian/nexus_block/cheapest_adequate_chosen_se|pct}{0.6})\\
+\midrule
+GARCH & Always recalibrate & \res{overall/all alarms/garch/recalibrate/inadequate_deployed|pct}{47.7} (\res{overall/all alarms/garch/recalibrate/inadequate_deployed_se|pct}{1.2}) & \res{overall/all alarms/garch/recalibrate/cheap_fix_used_when_adequate_exists|pct}{100.0} (\res{overall/all alarms/garch/recalibrate/cheap_fix_used_when_adequate_exists_se|pct}{0.0}) & \res{overall/all alarms/garch/recalibrate/cheapest_adequate_chosen|pct}{52.3} (\res{overall/all alarms/garch/recalibrate/cheapest_adequate_chosen_se|pct}{1.2})\\
+ & Always fine-tune & \res{overall/all alarms/garch/fine_tune/inadequate_deployed|pct}{43.4} (\res{overall/all alarms/garch/fine_tune/inadequate_deployed_se|pct}{0.9}) & \res{overall/all alarms/garch/fine_tune/cheap_fix_used_when_adequate_exists|pct}{100.0} (\res{overall/all alarms/garch/fine_tune/cheap_fix_used_when_adequate_exists_se|pct}{0.0}) & \res{overall/all alarms/garch/fine_tune/cheapest_adequate_chosen|pct}{20.7} (\res{overall/all alarms/garch/fine_tune/cheapest_adequate_chosen_se|pct}{0.6})\\
+ & Davis-style & \res{overall/all alarms/garch/davis/inadequate_deployed|pct}{28.2} (\res{overall/all alarms/garch/davis/inadequate_deployed_se|pct}{1.0}) & \res{overall/all alarms/garch/davis/cheap_fix_used_when_adequate_exists|pct}{97.5} (\res{overall/all alarms/garch/davis/cheap_fix_used_when_adequate_exists_se|pct}{0.3}) & \res{overall/all alarms/garch/davis/cheapest_adequate_chosen|pct}{57.6} (\res{overall/all alarms/garch/davis/cheapest_adequate_chosen_se|pct}{1.1})\\
+ & NEXUS iid & \res{overall/all alarms/garch/nexus_iid/inadequate_deployed|pct}{3.7} (\res{overall/all alarms/garch/nexus_iid/inadequate_deployed_se|pct}{0.4}) & \res{overall/all alarms/garch/nexus_iid/cheap_fix_used_when_adequate_exists|pct}{73.3} (\res{overall/all alarms/garch/nexus_iid/cheap_fix_used_when_adequate_exists_se|pct}{1.0}) & \res{overall/all alarms/garch/nexus_iid/cheapest_adequate_chosen|pct}{69.9} (\res{overall/all alarms/garch/nexus_iid/cheapest_adequate_chosen_se|pct}{0.9})\\
+ & NEXUS block & \res{overall/all alarms/garch/nexus_block/inadequate_deployed|pct}{3.6} (\res{overall/all alarms/garch/nexus_block/inadequate_deployed_se|pct}{0.4}) & \res{overall/all alarms/garch/nexus_block/cheap_fix_used_when_adequate_exists|pct}{72.5} (\res{overall/all alarms/garch/nexus_block/cheap_fix_used_when_adequate_exists_se|pct}{1.0}) & \res{overall/all alarms/garch/nexus_block/cheapest_adequate_chosen|pct}{69.5} (\res{overall/all alarms/garch/nexus_block/cheapest_adequate_chosen_se|pct}{0.9})\\
+\bottomrule\end{tabular}\end{table}
+
+\paragraph{Decisions.} NEXUS stays below the bound of 10\% on average (Table~\ref{tab:dec}). This is not evidence that the tests are valid. Only \res{stages/gaussian/any/inadequate_share|pct}{43}\% (Gaussian) and \res{stages/garch/any/inadequate_share|pct}{63}\% (GARCH) of the alarms had an inadequate cheap candidate at all, and such a candidate usually fails one of the two tests clearly.
+In S1 with GARCH noise the rate among alarms after the change is \res{quality/alarm after change/S1/garch/nexus_block/inadequate_deployed|pct}{8.2}\% (\res{quality/alarm after change/S1/garch/nexus_block/inadequate_deployed_se|pct}{1.2}). In a separate study that tests both candidates right after the change (Figure~\ref{fig:acc}), \res{accfix/S1/garch/recalibrate/False/400/block/1/accepted|pct}{30}\% of the inadequate recalibrations in that setting pass both block tests. In S6,
+\res{accfix/S6/gaussian/fine_tune/False/400/block/1/accepted|pct}{26}\% of the inadequate fine-tuned models pass, because the process keeps moving after the data in $V$ were collected. Power is limited: with $|V|=100$ only \res{accept/gaussian/adequate/100/block1/rate|pct}{43}\% of the adequate candidates pass under Gaussian noise, with 800 points \res{accept/gaussian/adequate/800/block1/rate|pct}{81}\%.
+The block version has little advantage over the iid version, and with small $V$ it accepts more inadequate candidates.
+
+\begin{figure}[t]\centering\includegraphics[width=0.74\textwidth]{acceptance.png}
+\caption{Share of truly adequate (top) and truly inadequate (bottom) cheap candidates accepted right after a change, by size of the validation set. Bars are 95\% Monte Carlo intervals.}\label{fig:acc}\end{figure}
+
+\paragraph{Detection.} Without an earlier false alarm the median delay is \res{detect/S1/gaussian/clean/median_delay}{8} steps in S1 and \res{detect/S4/gaussian/clean/median_delay}{53} in S4. However, \res{sim/S0/gaussian/nexus_block/false_alarms|pct}{46}\% of the series have a false alarm in the 300 steps before the change. The controller is then still collecting data when the change
+happens, and the mean delay in S1 becomes \res{detect/S1/gaussian/after false alarm/mean_delay}{1,538} steps. Blind periods after an alarm are the largest practical weakness of the design.
+
+\paragraph{Sensitivity.} So far retraining uses only the data collected after the alarm. In a second run on the first 200 seeds it uses the latest 1{,}500 observations, which mix old and new data. Then always retraining is no longer uniformly better: NEXUS is better in S4 with Gaussian noise by \res{rollpaired/S4/gaussian/interval_score/retrain/diff|abs}{0.057} (\res{rollpaired/S4/gaussian/interval_score/retrain/se}{0.016}), the two are close in S3 and S0, and retraining stays better in S1, S2, S5 and S6. NEXUS needs \res{rollpaired/S2/gaussian/cost/retrain/ratio|pct}{10}\% to \res{rollpaired/S3/gaussian/cost/retrain/ratio|pct}{37}\% of its training cost under Gaussian noise. So the ranking of retraining and NEXUS depends on the retraining data, but the weakness of NEXUS after pure variance changes does not.
+
+\section{Stock market study}
+\paragraph{Setup.} We predict the next day's log Parkinson variance \cite{parkinson} of the S\&P 500, $\log\{(\ln H/L)^2/(4\ln2)\}$, from its value today, its 5- and 22-day means, today's return and the negative part of that return. The forecaster is an ensemble of five networks with a linear path, chosen on data before 2005. It is trained up to 2004 and runs online from 2007. Results for
+2007--2018 had been seen in an earlier version of this project and are reported separately; the settings were frozen before the single run that included 2019 onwards.
+\begin{table}[t]\centering\small
+\caption{S\&P 500, 2019 to 2026 (\res{stock/2019 onwards/never/days}{2,009} days), means over five training seeds. Cost in thousand sample-steps.}\label{tab:stock}
+\begin{tabular}{lrrrrrr}\toprule
+Policy & RMSE & Coverage & Width & Interval score & Alarms & Cost\\\midrule
+Never update & \res{stock/2019 onwards/never/rmse}{0.892} & \res{stock/2019 onwards/never/coverage}{0.835} & \res{stock/2019 onwards/never/width}{2.49} & \res{stock/2019 onwards/never/interval_score}{3.86} & \res{stockevents/2019 onwards/never/alarms}{0.0} & \res{stockevents/2019 onwards/never/cost|k}{0}\\
+Retrain on schedule & \res{stock/2019 onwards/schedule/rmse}{0.853} & \res{stock/2019 onwards/schedule/coverage}{0.899} & \res{stock/2019 onwards/schedule/width}{2.84} & \res{stock/2019 onwards/schedule/interval_score}{3.65} & \res{stockevents/2019 onwards/schedule/alarms}{0.0} & \res{stockevents/2019 onwards/schedule/cost|k}{2,482}\\
+Always recalibrate & \res{stock/2019 onwards/recalibrate/rmse}{0.892} & \res{stock/2019 onwards/recalibrate/coverage}{0.898} & \res{stock/2019 onwards/recalibrate/width}{3.00} & \res{stock/2019 onwards/recalibrate/interval_score}{3.85} & \res{stockevents/2019 onwards/recalibrate/alarms}{4.4} & \res{stockevents/2019 onwards/recalibrate/cost|k}{0}\\
+Always fine-tune & \res{stock/2019 onwards/fine_tune/rmse}{0.942} & \res{stock/2019 onwards/fine_tune/coverage}{0.895} & \res{stock/2019 onwards/fine_tune/width}{3.48} & \res{stock/2019 onwards/fine_tune/interval_score}{4.43} & \res{stockevents/2019 onwards/fine_tune/alarms}{3.4} & \res{stockevents/2019 onwards/fine_tune/cost|k}{51}\\
+Always retrain & \res{stock/2019 onwards/retrain/rmse}{0.858} & \res{stock/2019 onwards/retrain/coverage}{0.904} & \res{stock/2019 onwards/retrain/width}{2.89} & \textbf{\res{stock/2019 onwards/retrain/interval_score}{3.62}} & \res{stockevents/2019 onwards/retrain/alarms}{3.8} & \res{stockevents/2019 onwards/retrain/cost|k}{973}\\
+ACI & \res{stock/2019 onwards/aci/rmse}{0.892} & \res{stock/2019 onwards/aci/coverage}{0.900} & \res{stock/2019 onwards/aci/width}{2.94} & \res{stock/2019 onwards/aci/interval_score}{3.75} & \res{stockevents/2019 onwards/aci/alarms}{0.0} & \res{stockevents/2019 onwards/aci/cost|k}{0}\\
+Davis-style & \res{stock/2019 onwards/davis/rmse}{0.879} & \res{stock/2019 onwards/davis/coverage}{0.878} & \res{stock/2019 onwards/davis/width}{2.78} & \res{stock/2019 onwards/davis/interval_score}{3.87} & \res{stockevents/2019 onwards/davis/alarms}{4.0} & \res{stockevents/2019 onwards/davis/cost|k}{1,061}\\
+NEXUS iid & \res{stock/2019 onwards/nexus_iid/rmse}{0.875} & \res{stock/2019 onwards/nexus_iid/coverage}{0.934} & \res{stock/2019 onwards/nexus_iid/width}{3.32} & \res{stock/2019 onwards/nexus_iid/interval_score}{3.89} & \res{stockevents/2019 onwards/nexus_iid/alarms}{4.6} & \res{stockevents/2019 onwards/nexus_iid/cost|k}{339}\\
+NEXUS block & \res{stock/2019 onwards/nexus_block/rmse}{0.862} & \res{stock/2019 onwards/nexus_block/coverage}{0.940} & \res{stock/2019 onwards/nexus_block/width}{3.26} & \res{stock/2019 onwards/nexus_block/interval_score}{3.75} & \res{stockevents/2019 onwards/nexus_block/alarms}{4.6} & \res{stockevents/2019 onwards/nexus_block/cost|k}{220}\\
+\bottomrule\end{tabular}\end{table}
+\paragraph{Results.} Always retraining has the lowest interval score (Table~\ref{tab:stock}). By Diebold--Mariano tests \cite{dm} with a Newey--West variance \cite{nw}, NEXUS block is worse than always retraining (difference \res{dm/2019 onwards/retrain/interval score/diff}{0.133}, $p=\res{dm/2019 onwards/retrain/interval score/p}{0.0001}$) and than yearly retraining
+($p=\res{dm/2019 onwards/schedule/interval score/p}{0.014}$). It cannot be distinguished from ACI ($p=\res{dm/2019 onwards/aci/interval score/p}{0.98}$) or from never updating ($p=\res{dm/2019 onwards/never/interval score/p}{0.19}$). Its intervals are too wide, with coverage \res{stock/2019 onwards/nexus_block/coverage|pct}{94.0}\%. It needs
+\res{stockevents/2019 onwards/nexus_block/cost|k}{220} instead of \res{stockevents/2019 onwards/retrain/cost|k}{973} thousand sample-steps. In 2007--2018 it was also worse than always retraining ($p=\res{dm/2007-2018/retrain/interval score/p}{0.0001}$) and ACI ($p=\res{dm/2007-2018/aci/interval score/p}{0.002}$). The $p$-values are not corrected for multiple comparisons.
+
+A linear regression on the 1-, 5- and 22-day means \cite{corsi}, refitted every year, reaches an RMSE of \res{linear/2019 onwards/har_yearly/rmse}{0.863}, the same as NEXUS (\res{stock/2019 onwards/nexus_block/rmse}{0.862}). The network adds little here.
+
+The comparison of the block and iid versions is not robust. In the main run block is better ($p=\res{dm/2019 onwards/nexus_iid/interval score/p}{0.0002}$); with $\delta_C=0.05$ the sign changes ($p=\res{sens_margin_dm/2019 onwards/nexus_iid/interval score/p}{0.008}$). There are only about a dozen alarms per run, so single decisions dominate.
+
+\section{Limitations}
+NEXUS reacts to change and cannot predict it. It needs many observations after an alarm: 185 trading days, and 125 more for the new reference block. A second change in that time misleads the tests; the alarm of August 2019, whose validation set ended in the crash of 2020, is an example. Volatility is measured by a proxy. Block bootstrap tests are approximate in small samples and,
+as shown, far from their level under volatility clustering, which is the situation in the stock study. Adequacy is relative to a linear benchmark. The simulations cover one change per series and one GARCH setting, and the networks are so small that savings matter only as a count, not in seconds.
+
+\section{Conclusion}
+Formal tests can choose cheap updates, and in our simulations they rarely let a bad one through. But that is due more to the easy cases than to valid tests: near the margin and under volatility clustering the error rates are several times the nominal level, and the usual block bootstrap repairs little of it. For accuracy alone, retraining after an alarm on fresh data was the better policy in every simulated setting with a change, and also on the stock data.
+A test-based controller makes sense when retraining is expensive or every change needs a justification. Better tests for dependent data, and an adaptive interval during the waiting time, are the natural next steps.
+
+\paragraph{Reproducibility.} All numbers in this paper are compared automatically with saved result files by a script in the repository.
+
+\begin{thebibliography}{99}\small
+\bibitem{berger} R.~L. Berger (1982). Multiparameter hypothesis testing and acceptance sampling. \emph{Technometrics} 24(4), 295--300.
+\bibitem{bollerslev} T.~Bollerslev (1986). Generalized autoregressive conditional heteroskedasticity. \emph{Journal of Econometrics} 31, 307--327.
+\bibitem{corsi} F.~Corsi (2009). A simple approximate long-memory model of realized volatility. \emph{Journal of Financial Econometrics} 7(2), 174--196.
+\bibitem{davis} S.~E. Davis, R.~A. Greevy, C.~Fonnesbeck, T.~A. Lasko, C.~G. Walsh, M.~E. Matheny (2019). A nonparametric updating method to correct clinical prediction model drift. \emph{Journal of the American Medical Informatics Association} 26(12), 1448--1457. \href{https://doi.org/10.1093/jamia/ocz127}{doi:10.1093/jamia/ocz127}.
+\bibitem{dm} F.~X. Diebold, R.~S. Mariano (1995). Comparing predictive accuracy. \emph{Journal of Business \& Economic Statistics} 13(3), 253--263.
+\bibitem{gibbs} I.~Gibbs, E.~Cand\`es (2021). Adaptive conformal inference under distribution shift. \emph{Advances in Neural Information Processing Systems} 34.
+\bibitem{gneiting} T.~Gneiting, A.~E. Raftery (2007). Strictly proper scoring rules, prediction, and estimation. \emph{Journal of the American Statistical Association} 102, 359--378.
+\bibitem{kunsch} H.~R. K\"unsch (1989). The jackknife and the bootstrap for general stationary observations. \emph{Annals of Statistics} 17(3), 1217--1241.
+\bibitem{nw} W.~K. Newey, K.~D. West (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. \emph{Econometrica} 55(3), 703--708.
+\bibitem{page} E.~S. Page (1954). Continuous inspection schemes. \emph{Biometrika} 41(1--2), 100--115.
+\bibitem{parkinson} M.~Parkinson (1980). The extreme value method for estimating the variance of the rate of return. \emph{Journal of Business} 53(1), 61--65.
+\bibitem{vergouwe} Y.~Vergouwe, D.~Nieboer, R.~Oostenbrink, T.~P.~A. Debray, G.~D. Murray, M.~W. Kattan, H.~Koffijberg, K.~G.~M. Moons, E.~W. Steyerberg (2017). A closed testing procedure to select an appropriate method for updating prediction models. \emph{Statistics in Medicine} 36(28), 4529--4539. \href{https://doi.org/10.1002/sim.7179}{doi:10.1002/sim.7179}.
+\bibitem{vovk} V.~Vovk, A.~Gammerman, G.~Shafer (2005). \emph{Algorithmic Learning in a Random World}. Springer.
+\end{thebibliography}
+\end{document}

@@ -44,7 +44,7 @@ Correct: all tests pass (`66 passed`), and the second command prints a decision 
 | Tests | `python -m pytest -q` | 30 s | `66 passed` |
 | One simulated run | `python experiments/example_run.py` | 5 s | `results/example_run/`, `results/figures/example_run.png` |
 | Monitoring study | `python experiments/run_monitoring.py configs/monitoring.yaml` | 12 min | `results/monitoring/` |
-| Study of the tests | `python experiments/run_tests_study.py configs/tests_study.yaml` | 5 min | `results/tests_study/` |
+| Study of the tests | `python experiments/run_tests_study.py configs/tests_study.yaml` | 4 min | `results/tests_study/` |
 | Simulation pilot | `python experiments/run_simulation.py configs/sim_pilot.yaml` | 80 s | `results/sim_pilot/` |
 | **Full simulation** | `python experiments/run_simulation.py configs/sim_final.yaml` | 35 min | `results/sim_final/` |
 | Rolling-window check | `python experiments/run_simulation.py configs/sim_rolling.yaml` | 8 min | `results/sim_rolling/` |

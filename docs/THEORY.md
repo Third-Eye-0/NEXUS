@@ -71,7 +71,7 @@ The products `y_{t-1} e_t` are uncorrelated over time with variance `Var(y)`, so
 
 | Candidate slope | long-run sd `omega` | level of a nominal 5% test that ignores dependence |
 |---|---|---|
-| too high (`b > 0`) | 0.219 | about 0.0000003 |
+| too high (`b > 0`) | 0.220 | about 0.0000003 |
 | too low (`b < 0`) | 1.045 | 0.148 |
 
 The last column is `Phi(-1.645 * 0.663 / omega)`. The simulated level at n = 800 for the ordinary bootstrap is 0.000 and 0.163 (`results/tests_study/summary.csv`). So ignoring dependence is harmless in one direction and triples the error rate in the other. A study that tries only one direction would draw the wrong conclusion.
