@@ -59,6 +59,54 @@ def decision_quality(dep):
     return pd.DataFrame(rows)
 
 
+def overall(dep):
+    """Decision quality pooled over all scenarios with the same noise (settings weighted by alarms)."""
+    parts = []
+    for noise, g in [("gaussian", dep[dep.noise == "gaussian"]), ("garch", dep[dep.noise == "garch"]), ("all", dep)]:
+        pooled = g.assign(seed=g.scenario + g.noise + g.seed.astype(str), scenario="all", noise=noise)
+        parts.append(decision_quality(pooled))
+    return pd.concat(parts).drop(columns="scenario")
+
+
+def paired(runs, ours="nexus_block"):
+    """NEXUS minus each other policy on the same series. Negative: NEXUS is better."""
+    rows = []
+    for key, g in runs.groupby(SETTING, sort=False):
+        for m in ("interval_score", "rmse_ratio", "cost"):
+            wide = g.pivot(index="seed", columns="policy", values=m)
+            for other in wide.columns.drop(ours):
+                d = wide[ours] - wide[other]
+                rows.append(dict(zip(SETTING, key), metric=m, against=other, diff=d.mean(), se=d.std(ddof=1) / np.sqrt(len(d)),
+                                 ratio=wide[ours].mean() / wide[other].mean() if wide[other].mean() else np.nan))
+    return pd.DataFrame(rows)
+
+
+def detection(runs):
+    """First alarm after the change, separately for runs without and with an earlier false alarm:
+    after a false alarm the monitor is still busy collecting data when the change happens."""
+    r = runs[runs.policy == "nexus_block"].copy()
+    r["group"] = np.where(r.false_alarms == 0, "clean", "after false alarm")
+    out = r.groupby(SETTING + ["group"], sort=False).agg(runs=("delay", "size"), mean_delay=("delay", "mean"), median_delay=("delay", "median"),
+                                                         delay_se=("delay", "sem"), missed=("missed", "mean"))
+    out["share"] = out.runs / out.groupby(level=[0, 1]).runs.transform("sum")
+    return out.reset_index()
+
+
+def acceptance_overall(dec):
+    """Acceptance pooled over scenarios. 'near' = inadequate, but by a small amount: MSE ratio below 1.25
+    and coverage above 0.80. Those are the hard cases; far-off candidates are easy to reject."""
+    near = ~dec.adequate & (dec.mse_ratio < 1.25) & (dec.coverage > 0.80)
+    groups = {"adequate": dec.adequate, "inadequate": ~dec.adequate, "inadequate near": near}
+    rows = []
+    for noise in ("gaussian", "garch"):
+        for name, mask in groups.items():
+            d = dec[mask & (dec.noise == noise)]
+            d = d.assign(version=d.kind + d.block_multiple.astype(str), one=1.0, unit=d.scenario + d.seed.astype(str))
+            for (n, version), g in d.groupby(["n_val", "version"]):
+                rows.append(dict(noise=noise, group=name, n_val=n, version=version, **cluster_rate(g.accepted, g.one, g.unit)))
+    return pd.DataFrame(rows)
+
+
 def acceptance(dec):
     """Decision study: acceptance rate of truly adequate and truly inadequate candidates."""
     keys = SETTING + ["fix", "adequate", "n_val", "kind", "block_multiple"]
@@ -73,9 +121,10 @@ if __name__ == "__main__":
     folder = RESULTS / sys.argv[1]
     (folder / "tables").mkdir(exist_ok=True)
     runs, dep = pd.read_csv(folder / "runs.csv.gz"), pd.read_csv(folder / "deployments.csv.gz")
-    tables = dict(policies=policy_table(runs), decision_quality=decision_quality(dep))
+    tables = dict(policies=policy_table(runs), decision_quality=decision_quality(dep), overall=overall(dep), detection=detection(runs), paired=paired(runs))
     if (folder / "decisions.csv.gz").exists():
-        tables["acceptance"] = acceptance(pd.read_csv(folder / "decisions.csv.gz"))
+        dec = pd.read_csv(folder / "decisions.csv.gz")
+        tables.update(acceptance=acceptance(dec), acceptance_overall=acceptance_overall(dec))
     for name, t in tables.items():
         t.to_csv(folder / "tables" / f"{name}.csv", index=False)
         print(folder / "tables" / f"{name}.csv", len(t), "rows")

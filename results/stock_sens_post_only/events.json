@@ -1,0 +1,5540 @@
+[
+ {
+  "policy": "retrain",
+  "seed": 0,
+  "events": [
+   {
+    "event": "alarm",
+    "row": 1796,
+    "signal": "errors up",
+    "date": "2007-02-27"
+   },
+   {
+    "event": "deploy",
+    "row": 1981,
+    "start": 1797,
+    "fix": "retrain",
+    "q": 2.399045821355008,
+    "tests": [],
+    "cost": 24523,
+    "before_q": 1.5648237534956984,
+    "date": "2007-11-19"
+   },
+   {
+    "event": "reference",
+    "row": 2106,
+    "threshold": 10.50145128485936,
+    "date": "2008-05-20"
+   },
+   {
+    "event": "alarm",
+    "row": 2190,
+    "signal": "errors up",
+    "date": "2008-09-18"
+   },
+   {
+    "event": "deploy",
+    "row": 2375,
+    "start": 2191,
+    "fix": "retrain",
+    "q": 1.3568345690540027,
+    "tests": [],
+    "cost": 18121,
+    "before_q": 2.399045821355008,
+    "date": "2009-06-15"
+   },
+   {
+    "event": "reference",
+    "row": 2500,
+    "threshold": 6.831389496325658,
+    "date": "2009-12-10"
+   },
+   {
+    "event": "alarm",
+    "row": 2512,
+    "signal": "errors up",
+    "date": "2009-12-29"
+   },
+   {
+    "event": "deploy",
+    "row": 2697,
+    "start": 2513,
+    "fix": "retrain",
+    "q": 2.1188613442943693,
+    "tests": [],
+    "cost": 31701,
+    "before_q": 1.3568345690540027,
+    "date": "2010-09-23"
+   },
+   {
+    "event": "reference",
+    "row": 2822,
+    "threshold": 10.722793905605574,
+    "date": "2011-03-23"
+   },
+   {
+    "event": "alarm",
+    "row": 2925,
+    "signal": "errors up",
+    "date": "2011-08-18"
+   },
+   {
+    "event": "deploy",
+    "row": 3110,
+    "start": 2926,
+    "fix": "retrain",
+    "q": 1.4393446293596444,
+    "tests": [],
+    "cost": 11719,
+    "before_q": 2.1188613442943693,
+    "date": "2012-05-14"
+   },
+   {
+    "event": "reference",
+    "row": 3235,
+    "threshold": 8.555332079893118,
+    "date": "2012-11-12"
+   },
+   {
+    "event": "alarm",
+    "row": 3268,
+    "signal": "misses up",
+    "date": "2012-12-31"
+   },
+   {
+    "event": "deploy",
+    "row": 3453,
+    "start": 3269,
+    "fix": "retrain",
+    "q": 1.9764458620235432,
+    "tests": [],
+    "cost": 35387,
+    "before_q": 1.4393446293596444,
+    "date": "2013-09-25"
+   },
+   {
+    "event": "reference",
+    "row": 3578,
+    "threshold": 14.836836536457245,
+    "date": "2014-03-26"
+   },
+   {
+    "event": "alarm",
+    "row": 3793,
+    "signal": "errors up",
+    "date": "2015-02-02"
+   },
+   {
+    "event": "deploy",
+    "row": 3978,
+    "start": 3794,
+    "fix": "retrain",
+    "q": 3.439714018733019,
+    "tests": [],
+    "cost": 25299,
+    "before_q": 1.9764458620235432,
+    "date": "2015-10-26"
+   },
+   {
+    "event": "reference",
+    "row": 4103,
+    "threshold": 15.66245516324712,
+    "date": "2016-04-26"
+   },
+   {
+    "event": "alarm",
+    "row": 4231,
+    "signal": "errors down",
+    "date": "2016-10-26"
+   },
+   {
+    "event": "deploy",
+    "row": 4416,
+    "start": 4232,
+    "fix": "retrain",
+    "q": 1.8352761588250888,
+    "tests": [],
+    "cost": 7645,
+    "before_q": 3.439714018733019,
+    "date": "2017-07-24"
+   },
+   {
+    "event": "reference",
+    "row": 4541,
+    "threshold": 7.206605739410197,
+    "date": "2018-01-22"
+   },
+   {
+    "event": "alarm",
+    "row": 4551,
+    "signal": "errors up",
+    "date": "2018-02-05"
+   },
+   {
+    "event": "deploy",
+    "row": 4736,
+    "start": 4552,
+    "fix": "retrain",
+    "q": 1.3956804297488659,
+    "tests": [],
+    "cost": 10361,
+    "before_q": 1.8352761588250888,
+    "date": "2018-10-29"
+   },
+   {
+    "event": "reference",
+    "row": 4861,
+    "threshold": 14.783936216587382,
+    "date": "2019-05-01"
+   },
+   {
+    "event": "alarm",
+    "row": 4941,
+    "signal": "errors up",
+    "date": "2019-08-23"
+   },
+   {
+    "event": "deploy",
+    "row": 5126,
+    "start": 4942,
+    "fix": "retrain",
+    "q": 4.393868274835233,
+    "tests": [],
+    "cost": 10555,
+    "before_q": 1.3956804297488659,
+    "date": "2020-05-19"
+   },
+   {
+    "event": "reference",
+    "row": 5251,
+    "threshold": 10.897372618924447,
+    "date": "2020-11-13"
+   },
+   {
+    "event": "alarm",
+    "row": 5974,
+    "signal": "errors down",
+    "date": "2023-10-02"
+   },
+   {
+    "event": "deploy",
+    "row": 6159,
+    "start": 5975,
+    "fix": "retrain",
+    "q": 2.256958664995165,
+    "tests": [],
+    "cost": 40237,
+    "before_q": 4.393868274835233,
+    "date": "2024-06-27"
+   },
+   {
+    "event": "reference",
+    "row": 6284,
+    "threshold": 13.132264907529713,
+    "date": "2024-12-24"
+   },
+   {
+    "event": "alarm",
+    "row": 6355,
+    "signal": "errors up",
+    "date": "2025-04-09"
+   },
+   {
+    "event": "deploy",
+    "row": 6540,
+    "start": 6356,
+    "fix": "retrain",
+    "q": 1.7880242929446255,
+    "tests": [],
+    "cost": 16763,
+    "before_q": 2.256958664995165,
+    "date": "2026-01-05"
+   },
+   {
+    "event": "reference",
+    "row": 6665,
+    "threshold": 13.222297243225494,
+    "date": "2026-07-07"
+   },
+   {
+    "event": "alarm",
+    "row": 6753,
+    "signal": "misses up",
+    "date": "2026-11-09"
+   }
+  ]
+ },
+ {
+  "policy": "retrain",
+  "seed": 1,
+  "events": [
+   {
+    "event": "alarm",
+    "row": 1796,
+    "signal": "errors up",
+    "date": "2007-02-27"
+   },
+   {
+    "event": "deploy",
+    "row": 1981,
+    "start": 1797,
+    "fix": "retrain",
+    "q": 2.2433493760196845,
+    "tests": [],
+    "cost": 22583,
+    "before_q": 1.54734948195132,
+    "date": "2007-11-19"
+   },
+   {
+    "event": "reference",
+    "row": 2106,
+    "threshold": 11.32726846470141,
+    "date": "2008-05-20"
+   },
+   {
+    "event": "alarm",
+    "row": 2190,
+    "signal": "errors up",
+    "date": "2008-09-18"
+   },
+   {
+    "event": "deploy",
+    "row": 2375,
+    "start": 2191,
+    "fix": "retrain",
+    "q": 1.3540678567047968,
+    "tests": [],
+    "cost": 16375,
+    "before_q": 2.2433493760196845,
+    "date": "2009-06-15"
+   },
+   {
+    "event": "reference",
+    "row": 2500,
+    "threshold": 7.114570380022811,
+    "date": "2009-12-10"
+   },
+   {
+    "event": "alarm",
+    "row": 2512,
+    "signal": "errors up",
+    "date": "2009-12-29"
+   },
+   {
+    "event": "deploy",
+    "row": 2697,
+    "start": 2513,
+    "fix": "retrain",
+    "q": 1.9992534746859125,
+    "tests": [],
+    "cost": 29179,
+    "before_q": 1.3540678567047968,
+    "date": "2010-09-23"
+   },
+   {
+    "event": "reference",
+    "row": 2822,
+    "threshold": 9.660638434841772,
+    "date": "2011-03-23"
+   },
+   {
+    "event": "alarm",
+    "row": 2984,
+    "signal": "errors up",
+    "date": "2011-11-10"
+   },
+   {
+    "event": "deploy",
+    "row": 3169,
+    "start": 2985,
+    "fix": "retrain",
+    "q": 1.4271555682716874,
+    "tests": [],
+    "cost": 14629,
+    "before_q": 1.9992534746859125,
+    "date": "2012-08-07"
+   },
+   {
+    "event": "reference",
+    "row": 3294,
+    "threshold": 8.896657994641734,
+    "date": "2013-02-07"
+   },
+   {
+    "event": "alarm",
+    "row": 3521,
+    "signal": "errors up",
+    "date": "2014-01-02"
+   },
+   {
+    "event": "deploy",
+    "row": 3706,
+    "start": 3522,
+    "fix": "retrain",
+    "q": 1.911655717577399,
+    "tests": [],
+    "cost": 12301,
+    "before_q": 1.4271555682716874,
+    "date": "2014-09-26"
+   },
+   {
+    "event": "reference",
+    "row": 3831,
+    "threshold": 15.573039831236546,
+    "date": "2015-03-27"
+   },
+   {
+    "event": "alarm",
+    "row": 3934,
+    "signal": "errors up",
+    "date": "2015-08-24"
+   },
+   {
+    "event": "deploy",
+    "row": 4119,
+    "start": 3935,
+    "fix": "retrain",
+    "q": 1.2554775875457,
+    "tests": [],
+    "cost": 17151,
+    "before_q": 1.911655717577399,
+    "date": "2016-05-18"
+   },
+   {
+    "event": "reference",
+    "row": 4244,
+    "threshold": 7.4478594202089035,
+    "date": "2016-11-14"
+   },
+   {
+    "event": "alarm",
+    "row": 4275,
+    "signal": "misses up",
+    "date": "2016-12-29"
+   },
+   {
+    "event": "deploy",
+    "row": 4460,
+    "start": 4276,
+    "fix": "retrain",
+    "q": 1.938512025903007,
+    "tests": [],
+    "cost": 7645,
+    "before_q": 1.2554775875457,
+    "date": "2017-09-25"
+   },
+   {
+    "event": "reference",
+    "row": 4585,
+    "threshold": 21.54549475019489,
+    "date": "2018-03-26"
+   },
+   {
+    "event": "alarm",
+    "row": 4593,
+    "signal": "errors up",
+    "date": "2018-04-06"
+   },
+   {
+    "event": "deploy",
+    "row": 4778,
+    "start": 4594,
+    "fix": "retrain",
+    "q": 4.29808635296706,
+    "tests": [],
+    "cost": 26657,
+    "before_q": 1.938512025903007,
+    "date": "2018-12-31"
+   },
+   {
+    "event": "reference",
+    "row": 4903,
+    "threshold": 10.88552872566657,
+    "date": "2019-07-01"
+   },
+   {
+    "event": "alarm",
+    "row": 4927,
+    "signal": "misses up",
+    "date": "2019-08-05"
+   },
+   {
+    "event": "deploy",
+    "row": 5112,
+    "start": 4928,
+    "fix": "retrain",
+    "q": 2.370845575314331,
+    "tests": [],
+    "cost": 7645,
+    "before_q": 4.29808635296706,
+    "date": "2020-04-29"
+   },
+   {
+    "event": "reference",
+    "row": 5237,
+    "threshold": 11.5769779209507,
+    "date": "2020-10-26"
+   },
+   {
+    "event": "alarm",
+    "row": 6353,
+    "signal": "misses up",
+    "date": "2025-04-07"
+   },
+   {
+    "event": "deploy",
+    "row": 6538,
+    "start": 6354,
+    "fix": "retrain",
+    "q": 1.4380121142601727,
+    "tests": [],
+    "cost": 10361,
+    "before_q": 2.370845575314331,
+    "date": "2025-12-31"
+   },
+   {
+    "event": "reference",
+    "row": 6663,
+    "threshold": 10.92412430420942,
+    "date": "2026-07-02"
+   },
+   {
+    "event": "alarm",
+    "row": 6752,
+    "signal": "errors up",
+    "date": "2026-11-06"
+   }
+  ]
+ },
+ {
+  "policy": "retrain",
+  "seed": 2,
+  "events": [
+   {
+    "event": "alarm",
+    "row": 1790,
+    "signal": "misses up",
+    "date": "2007-02-16"
+   },
+   {
+    "event": "deploy",
+    "row": 1975,
+    "start": 1791,
+    "fix": "retrain",
+    "q": 3.2386303415853557,
+    "tests": [],
+    "cost": 22971,
+    "before_q": 1.5376683291140962,
+    "date": "2007-11-09"
+   },
+   {
+    "event": "reference",
+    "row": 2100,
+    "threshold": 15.335007623188538,
+    "date": "2008-05-12"
+   },
+   {
+    "event": "alarm",
+    "row": 2191,
+    "signal": "errors up",
+    "date": "2008-09-19"
+   },
+   {
+    "event": "deploy",
+    "row": 2376,
+    "start": 2192,
+    "fix": "retrain",
+    "q": 1.3756715868202738,
+    "tests": [],
+    "cost": 15405,
+    "before_q": 3.2386303415853557,
+    "date": "2009-06-16"
+   },
+   {
+    "event": "reference",
+    "row": 2501,
+    "threshold": 6.912060676865629,
+    "date": "2009-12-11"
+   },
+   {
+    "event": "alarm",
+    "row": 2512,
+    "signal": "errors up",
+    "date": "2009-12-29"
+   },
+   {
+    "event": "deploy",
+    "row": 2697,
+    "start": 2513,
+    "fix": "retrain",
+    "q": 1.9045203654748666,
+    "tests": [],
+    "cost": 22777,
+    "before_q": 1.3756715868202738,
+    "date": "2010-09-23"
+   },
+   {
+    "event": "reference",
+    "row": 2822,
+    "threshold": 10.090614976022334,
+    "date": "2011-03-23"
+   },
+   {
+    "event": "alarm",
+    "row": 2997,
+    "signal": "errors up",
+    "date": "2011-11-30"
+   },
+   {
+    "event": "deploy",
+    "row": 3182,
+    "start": 2998,
+    "fix": "retrain",
+    "q": 1.9930644363555639,
+    "tests": [],
+    "cost": 19673,
+    "before_q": 1.9045203654748666,
+    "date": "2012-08-24"
+   },
+   {
+    "event": "reference",
+    "row": 3307,
+    "threshold": 9.484952834332148,
+    "date": "2013-02-27"
+   },
+   {
+    "event": "alarm",
+    "row": 3519,
+    "signal": "errors up",
+    "date": "2013-12-30"
+   },
+   {
+    "event": "deploy",
+    "row": 3704,
+    "start": 3520,
+    "fix": "retrain",
+    "q": 1.7902979129125483,
+    "tests": [],
+    "cost": 16569,
+    "before_q": 1.9930644363555639,
+    "date": "2014-09-24"
+   },
+   {
+    "event": "reference",
+    "row": 3829,
+    "threshold": 12.6167328729719,
+    "date": "2015-03-25"
+   },
+   {
+    "event": "alarm",
+    "row": 3894,
+    "signal": "errors down",
+    "date": "2015-06-26"
+   },
+   {
+    "event": "deploy",
+    "row": 4079,
+    "start": 3895,
+    "fix": "retrain",
+    "q": 1.5281414765230532,
+    "tests": [],
+    "cost": 23747,
+    "before_q": 1.7902979129125483,
+    "date": "2016-03-22"
+   },
+   {
+    "event": "reference",
+    "row": 4204,
+    "threshold": 8.233836829215726,
+    "date": "2016-09-19"
+   },
+   {
+    "event": "alarm",
+    "row": 4235,
+    "signal": "misses up",
+    "date": "2016-11-01"
+   },
+   {
+    "event": "deploy",
+    "row": 4420,
+    "start": 4236,
+    "fix": "retrain",
+    "q": 1.9811152676192116,
+    "tests": [],
+    "cost": 7645,
+    "before_q": 1.5281414765230532,
+    "date": "2017-07-28"
+   },
+   {
+    "event": "reference",
+    "row": 4545,
+    "threshold": 7.546466405777698,
+    "date": "2018-01-26"
+   },
+   {
+    "event": "alarm",
+    "row": 4551,
+    "signal": "errors up",
+    "date": "2018-02-05"
+   },
+   {
+    "event": "deploy",
+    "row": 4736,
+    "start": 4552,
+    "fix": "retrain",
+    "q": 1.3378277405614722,
+    "tests": [],
+    "cost": 9779,
+    "before_q": 1.9811152676192116,
+    "date": "2018-10-29"
+   },
+   {
+    "event": "reference",
+    "row": 4861,
+    "threshold": 13.77326510843729,
+    "date": "2019-05-01"
+   },
+   {
+    "event": "alarm",
+    "row": 4941,
+    "signal": "errors up",
+    "date": "2019-08-23"
+   },
+   {
+    "event": "deploy",
+    "row": 5126,
+    "start": 4942,
+    "fix": "retrain",
+    "q": 4.05961658939501,
+    "tests": [],
+    "cost": 9973,
+    "before_q": 1.3378277405614722,
+    "date": "2020-05-19"
+   },
+   {
+    "event": "reference",
+    "row": 5251,
+    "threshold": 10.885528725684246,
+    "date": "2020-11-13"
+   },
+   {
+    "event": "alarm",
+    "row": 5974,
+    "signal": "errors down",
+    "date": "2023-10-02"
+   },
+   {
+    "event": "deploy",
+    "row": 6159,
+    "start": 5975,
+    "fix": "retrain",
+    "q": 2.3157065112352986,
+    "tests": [],
+    "cost": 50907,
+    "before_q": 4.05961658939501,
+    "date": "2024-06-27"
+   },
+   {
+    "event": "reference",
+    "row": 6284,
+    "threshold": 12.232909052820142,
+    "date": "2024-12-24"
+   },
+   {
+    "event": "alarm",
+    "row": 6356,
+    "signal": "errors up",
+    "date": "2025-04-10"
+   },
+   {
+    "event": "deploy",
+    "row": 6541,
+    "start": 6357,
+    "fix": "retrain",
+    "q": 1.9482802024566617,
+    "tests": [],
+    "cost": 20837,
+    "before_q": 2.3157065112352986,
+    "date": "2026-01-06"
+   },
+   {
+    "event": "reference",
+    "row": 6666,
+    "threshold": 11.512698837697371,
+    "date": "2026-07-08"
+   },
+   {
+    "event": "alarm",
+    "row": 6753,
+    "signal": "errors up",
+    "date": "2026-11-09"
+   }
+  ]
+ },
+ {
+  "policy": "retrain",
+  "seed": 3,
+  "events": [
+   {
+    "event": "alarm",
+    "row": 1796,
+    "signal": "errors up",
+    "date": "2007-02-27"
+   },
+   {
+    "event": "deploy",
+    "row": 1981,
+    "start": 1797,
+    "fix": "retrain",
+    "q": 2.462343025915504,
+    "tests": [],
+    "cost": 24135,
+    "before_q": 1.5366383995153725,
+    "date": "2007-11-19"
+   },
+   {
+    "event": "reference",
+    "row": 2106,
+    "threshold": 12.45546929979492,
+    "date": "2008-05-20"
+   },
+   {
+    "event": "alarm",
+    "row": 2190,
+    "signal": "errors up",
+    "date": "2008-09-18"
+   },
+   {
+    "event": "deploy",
+    "row": 2375,
+    "start": 2191,
+    "fix": "retrain",
+    "q": 1.5788465395826319,
+    "tests": [],
+    "cost": 41207,
+    "before_q": 2.462343025915504,
+    "date": "2009-06-15"
+   },
+   {
+    "event": "reference",
+    "row": 2500,
+    "threshold": 6.383733555767694,
+    "date": "2009-12-10"
+   },
+   {
+    "event": "alarm",
+    "row": 2512,
+    "signal": "misses up",
+    "date": "2009-12-29"
+   },
+   {
+    "event": "deploy",
+    "row": 2697,
+    "start": 2513,
+    "fix": "retrain",
+    "q": 1.8438906439876712,
+    "tests": [],
+    "cost": 23747,
+    "before_q": 1.5788465395826319,
+    "date": "2010-09-23"
+   },
+   {
+    "event": "reference",
+    "row": 2822,
+    "threshold": 8.961981796485993,
+    "date": "2011-03-23"
+   },
+   {
+    "event": "alarm",
+    "row": 2984,
+    "signal": "errors up",
+    "date": "2011-11-10"
+   },
+   {
+    "event": "deploy",
+    "row": 3169,
+    "start": 2985,
+    "fix": "retrain",
+    "q": 1.4819799123557982,
+    "tests": [],
+    "cost": 21225,
+    "before_q": 1.8438906439876712,
+    "date": "2012-08-07"
+   },
+   {
+    "event": "reference",
+    "row": 3294,
+    "threshold": 10.140088483230869,
+    "date": "2013-02-07"
+   },
+   {
+    "event": "alarm",
+    "row": 3764,
+    "signal": "misses up",
+    "date": "2014-12-18"
+   },
+   {
+    "event": "deploy",
+    "row": 3949,
+    "start": 3765,
+    "fix": "retrain",
+    "q": 2.5379151034462533,
+    "tests": [],
+    "cost": 49937,
+    "before_q": 1.4819799123557982,
+    "date": "2015-09-15"
+   },
+   {
+    "event": "reference",
+    "row": 4074,
+    "threshold": 12.24371456953067,
+    "date": "2016-03-15"
+   },
+   {
+    "event": "alarm",
+    "row": 4132,
+    "signal": "errors down",
+    "date": "2016-06-07"
+   },
+   {
+    "event": "deploy",
+    "row": 4317,
+    "start": 4133,
+    "fix": "retrain",
+    "q": 1.7465201315711587,
+    "tests": [],
+    "cost": 13659,
+    "before_q": 2.5379151034462533,
+    "date": "2017-03-02"
+   },
+   {
+    "event": "reference",
+    "row": 4442,
+    "threshold": 8.14387527087573,
+    "date": "2017-08-29"
+   },
+   {
+    "event": "alarm",
+    "row": 4508,
+    "signal": "errors up",
+    "date": "2017-12-01"
+   },
+   {
+    "event": "deploy",
+    "row": 4693,
+    "start": 4509,
+    "fix": "retrain",
+    "q": 1.6764935364568267,
+    "tests": [],
+    "cost": 16181,
+    "before_q": 1.7465201315711587,
+    "date": "2018-08-28"
+   },
+   {
+    "event": "reference",
+    "row": 4818,
+    "threshold": 9.99380776263676,
+    "date": "2019-02-28"
+   },
+   {
+    "event": "alarm",
+    "row": 4941,
+    "signal": "misses up",
+    "date": "2019-08-23"
+   },
+   {
+    "event": "deploy",
+    "row": 5126,
+    "start": 4942,
+    "fix": "retrain",
+    "q": 4.421033875902658,
+    "tests": [],
+    "cost": 10555,
+    "before_q": 1.6764935364568267,
+    "date": "2020-05-19"
+   },
+   {
+    "event": "reference",
+    "row": 5251,
+    "threshold": 10.885528725675833,
+    "date": "2020-11-13"
+   },
+   {
+    "event": "alarm",
+    "row": 5947,
+    "signal": "errors down",
+    "date": "2023-08-23"
+   },
+   {
+    "event": "deploy",
+    "row": 6132,
+    "start": 5948,
+    "fix": "retrain",
+    "q": 1.8054676727638157,
+    "tests": [],
+    "cost": 27821,
+    "before_q": 4.421033875902658,
+    "date": "2024-05-17"
+   },
+   {
+    "event": "reference",
+    "row": 6257,
+    "threshold": 15.734773442982009,
+    "date": "2024-11-14"
+   },
+   {
+    "event": "alarm",
+    "row": 6353,
+    "signal": "errors up",
+    "date": "2025-04-07"
+   },
+   {
+    "event": "deploy",
+    "row": 6538,
+    "start": 6354,
+    "fix": "retrain",
+    "q": 1.4150297573148476,
+    "tests": [],
+    "cost": 10555,
+    "before_q": 1.8054676727638157,
+    "date": "2025-12-31"
+   },
+   {
+    "event": "reference",
+    "row": 6663,
+    "threshold": 10.22929581883676,
+    "date": "2026-07-02"
+   },
+   {
+    "event": "alarm",
+    "row": 6751,
+    "signal": "errors up",
+    "date": "2026-11-05"
+   }
+  ]
+ },
+ {
+  "policy": "retrain",
+  "seed": 4,
+  "events": [
+   {
+    "event": "alarm",
+    "row": 1796,
+    "signal": "errors up",
+    "date": "2007-02-27"
+   },
+   {
+    "event": "deploy",
+    "row": 1981,
+    "start": 1797,
+    "fix": "retrain",
+    "q": 2.3678519212726794,
+    "tests": [],
+    "cost": 22777,
+    "before_q": 1.5718351582683645,
+    "date": "2007-11-19"
+   },
+   {
+    "event": "reference",
+    "row": 2106,
+    "threshold": 12.2518938273145,
+    "date": "2008-05-20"
+   },
+   {
+    "event": "alarm",
+    "row": 2188,
+    "signal": "errors up",
+    "date": "2008-09-16"
+   },
+   {
+    "event": "deploy",
+    "row": 2373,
+    "start": 2189,
+    "fix": "retrain",
+    "q": 1.2441047751589698,
+    "tests": [],
+    "cost": 11137,
+    "before_q": 2.3678519212726794,
+    "date": "2009-06-11"
+   },
+   {
+    "event": "reference",
+    "row": 2498,
+    "threshold": 6.73498125608432,
+    "date": "2009-12-08"
+   },
+   {
+    "event": "alarm",
+    "row": 2512,
+    "signal": "errors up",
+    "date": "2009-12-29"
+   },
+   {
+    "event": "deploy",
+    "row": 2697,
+    "start": 2513,
+    "fix": "retrain",
+    "q": 1.8127858372575902,
+    "tests": [],
+    "cost": 25687,
+    "before_q": 1.2441047751589698,
+    "date": "2010-09-23"
+   },
+   {
+    "event": "reference",
+    "row": 2822,
+    "threshold": 10.117512208535393,
+    "date": "2011-03-23"
+   },
+   {
+    "event": "alarm",
+    "row": 2995,
+    "signal": "misses up",
+    "date": "2011-11-28"
+   },
+   {
+    "event": "deploy",
+    "row": 3180,
+    "start": 2996,
+    "fix": "retrain",
+    "q": 1.7314132217015596,
+    "tests": [],
+    "cost": 14241,
+    "before_q": 1.8127858372575902,
+    "date": "2012-08-22"
+   },
+   {
+    "event": "reference",
+    "row": 3305,
+    "threshold": 8.723493583807356,
+    "date": "2013-02-25"
+   },
+   {
+    "event": "alarm",
+    "row": 3519,
+    "signal": "misses up",
+    "date": "2013-12-30"
+   },
+   {
+    "event": "deploy",
+    "row": 3704,
+    "start": 3520,
+    "fix": "retrain",
+    "q": 1.7557561093523872,
+    "tests": [],
+    "cost": 16569,
+    "before_q": 1.7314132217015596,
+    "date": "2014-09-24"
+   },
+   {
+    "event": "reference",
+    "row": 3829,
+    "threshold": 12.90489409427167,
+    "date": "2015-03-25"
+   },
+   {
+    "event": "alarm",
+    "row": 3894,
+    "signal": "errors down",
+    "date": "2015-06-26"
+   },
+   {
+    "event": "deploy",
+    "row": 4079,
+    "start": 3895,
+    "fix": "retrain",
+    "q": 1.7447152924925142,
+    "tests": [],
+    "cost": 54399,
+    "before_q": 1.7557561093523872,
+    "date": "2016-03-22"
+   },
+   {
+    "event": "reference",
+    "row": 4204,
+    "threshold": 8.777501379786491,
+    "date": "2016-09-19"
+   },
+   {
+    "event": "alarm",
+    "row": 4220,
+    "signal": "misses up",
+    "date": "2016-10-11"
+   },
+   {
+    "event": "deploy",
+    "row": 4405,
+    "start": 4221,
+    "fix": "retrain",
+    "q": 2.461894433065601,
+    "tests": [],
+    "cost": 15017,
+    "before_q": 1.7447152924925142,
+    "date": "2017-07-07"
+   },
+   {
+    "event": "reference",
+    "row": 4530,
+    "threshold": 9.301607006374613,
+    "date": "2018-01-04"
+   },
+   {
+    "event": "alarm",
+    "row": 4551,
+    "signal": "errors up",
+    "date": "2018-02-05"
+   },
+   {
+    "event": "deploy",
+    "row": 4736,
+    "start": 4552,
+    "fix": "retrain",
+    "q": 1.337488014868925,
+    "tests": [],
+    "cost": 9973,
+    "before_q": 2.461894433065601,
+    "date": "2018-10-29"
+   },
+   {
+    "event": "reference",
+    "row": 4861,
+    "threshold": 14.260142784250167,
+    "date": "2019-05-01"
+   },
+   {
+    "event": "alarm",
+    "row": 4941,
+    "signal": "errors up",
+    "date": "2019-08-23"
+   },
+   {
+    "event": "deploy",
+    "row": 5126,
+    "start": 4942,
+    "fix": "retrain",
+    "q": 4.5416236180439995,
+    "tests": [],
+    "cost": 10749,
+    "before_q": 1.337488014868925,
+    "date": "2020-05-19"
+   },
+   {
+    "event": "reference",
+    "row": 5251,
+    "threshold": 10.194312610633876,
+    "date": "2020-11-13"
+   },
+   {
+    "event": "alarm",
+    "row": 5753,
+    "signal": "misses up",
+    "date": "2022-11-11"
+   },
+   {
+    "event": "deploy",
+    "row": 5938,
+    "start": 5754,
+    "fix": "retrain",
+    "q": 2.780250809245534,
+    "tests": [],
+    "cost": 9391,
+    "before_q": 4.5416236180439995,
+    "date": "2023-08-10"
+   },
+   {
+    "event": "reference",
+    "row": 6063,
+    "threshold": 17.820832909369,
+    "date": "2024-02-08"
+   }
+  ]
+ },
+ {
+  "policy": "nexus_iid",
+  "seed": 0,
+  "events": [
+   {
+    "event": "alarm",
+    "row": 1796,
+    "signal": "errors up",
+    "date": "2007-02-27"
+   },
+   {
+    "event": "deploy",
+    "row": 1981,
+    "start": 1797,
+    "fix": "recalibrate",
+    "q": 1.983264677445345,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.983264677445345,
+      "error_ok": true,
+      "error_upper": -0.25169924592402015,
+      "coverage_ok": true,
+      "coverage_lower": 0.8482045713864065,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.5648237534956984,
+    "date": "2007-11-19"
+   },
+   {
+    "event": "reference",
+    "row": 2106,
+    "threshold": 10.358033269949718,
+    "date": "2008-05-20"
+   },
+   {
+    "event": "alarm",
+    "row": 2190,
+    "signal": "misses up",
+    "date": "2008-09-18"
+   },
+   {
+    "event": "deploy",
+    "row": 2375,
+    "start": 2191,
+    "fix": "recalibrate",
+    "q": 2.7584414591958524,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.7584414591958524,
+      "error_ok": true,
+      "error_upper": -0.09168749403715323,
+      "coverage_ok": true,
+      "coverage_lower": 0.9704869503929601,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.983264677445345,
+    "date": "2009-06-15"
+   },
+   {
+    "event": "reference",
+    "row": 2500,
+    "threshold": 7.805866466282774,
+    "date": "2009-12-10"
+   },
+   {
+    "event": "alarm",
+    "row": 2528,
+    "signal": "errors up",
+    "date": "2010-01-22"
+   },
+   {
+    "event": "deploy",
+    "row": 2713,
+    "start": 2529,
+    "fix": "recalibrate",
+    "q": 1.931915299991369,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.931915299991369,
+      "error_ok": true,
+      "error_upper": -0.07632735312141549,
+      "coverage_ok": true,
+      "coverage_lower": 0.92428920625017,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.7584414591958524,
+    "date": "2010-10-15"
+   },
+   {
+    "event": "reference",
+    "row": 2838,
+    "threshold": 6.873416752092199,
+    "date": "2011-04-14"
+   },
+   {
+    "event": "alarm",
+    "row": 2915,
+    "signal": "errors up",
+    "date": "2011-08-04"
+   },
+   {
+    "event": "deploy",
+    "row": 3100,
+    "start": 2916,
+    "fix": "recalibrate",
+    "q": 1.877738077258313,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.877738077258313,
+      "error_ok": true,
+      "error_upper": -2.7568782239595224,
+      "coverage_ok": true,
+      "coverage_lower": 0.9108037498411201,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.931915299991369,
+    "date": "2012-04-30"
+   },
+   {
+    "event": "reference",
+    "row": 3225,
+    "threshold": 11.344691790876567,
+    "date": "2012-10-25"
+   },
+   {
+    "event": "alarm",
+    "row": 3242,
+    "signal": "errors up",
+    "date": "2012-11-21"
+   },
+   {
+    "event": "deploy",
+    "row": 3427,
+    "start": 3243,
+    "fix": "recalibrate",
+    "q": 1.8480090867280958,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.8480090867280958,
+      "error_ok": true,
+      "error_upper": -0.026566346630076162,
+      "coverage_ok": true,
+      "coverage_lower": 0.8725419844170297,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.877738077258313,
+    "date": "2013-08-19"
+   },
+   {
+    "event": "reference",
+    "row": 3552,
+    "threshold": 8.985862760097197,
+    "date": "2014-02-18"
+   },
+   {
+    "event": "alarm",
+    "row": 3766,
+    "signal": "errors up",
+    "date": "2014-12-22"
+   },
+   {
+    "event": "deploy",
+    "row": 3951,
+    "start": 3767,
+    "fix": "fine_tune",
+    "q": 1.889822514037863,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.9107311232754474,
+      "error_ok": false,
+      "error_upper": 0.004979559300664654,
+      "coverage_ok": true,
+      "coverage_lower": 0.8362823767241852,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 1.889822514037863,
+      "error_ok": true,
+      "error_upper": -0.055366735482723306,
+      "coverage_ok": true,
+      "coverage_lower": 0.8244971974205575,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 15000,
+    "before_q": 1.8480090867280958,
+    "date": "2015-09-17"
+   },
+   {
+    "event": "reference",
+    "row": 4076,
+    "threshold": 14.388789001235978,
+    "date": "2016-03-17"
+   },
+   {
+    "event": "alarm",
+    "row": 4164,
+    "signal": "errors down",
+    "date": "2016-07-22"
+   },
+   {
+    "event": "deploy",
+    "row": 4349,
+    "start": 4165,
+    "fix": "recalibrate",
+    "q": 1.4212090935858999,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.4212090935858999,
+      "error_ok": true,
+      "error_upper": -0.013633439814706431,
+      "coverage_ok": true,
+      "coverage_lower": 0.9108037498411201,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.889822514037863,
+    "date": "2017-04-18"
+   },
+   {
+    "event": "reference",
+    "row": 4474,
+    "threshold": 10.186695221032306,
+    "date": "2017-10-13"
+   },
+   {
+    "event": "alarm",
+    "row": 4551,
+    "signal": "errors up",
+    "date": "2018-02-05"
+   },
+   {
+    "event": "deploy",
+    "row": 4736,
+    "start": 4552,
+    "fix": "recalibrate",
+    "q": 3.033216682207121,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 3.033216682207121,
+      "error_ok": true,
+      "error_upper": -0.2262404562449208,
+      "coverage_ok": true,
+      "coverage_lower": 0.9534401885464611,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.4212090935858999,
+    "date": "2018-10-29"
+   },
+   {
+    "event": "reference",
+    "row": 4861,
+    "threshold": 18.173967554792405,
+    "date": "2019-05-01"
+   },
+   {
+    "event": "alarm",
+    "row": 5081,
+    "signal": "errors up",
+    "date": "2020-03-16"
+   },
+   {
+    "event": "deploy",
+    "row": 5266,
+    "start": 5082,
+    "fix": "fine_tune",
+    "q": 2.2885917294784557,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 4.429123107777493,
+      "error_ok": false,
+      "error_upper": 0.19410817816320783,
+      "coverage_ok": true,
+      "coverage_lower": 0.9534401885464611,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.2885917294784557,
+      "error_ok": true,
+      "error_upper": -0.021795507639357004,
+      "coverage_ok": true,
+      "coverage_lower": 0.8977466223567255,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 15000,
+    "before_q": 3.033216682207121,
+    "date": "2020-12-07"
+   },
+   {
+    "event": "reference",
+    "row": 5391,
+    "threshold": 10.885528725680253,
+    "date": "2021-06-08"
+   },
+   {
+    "event": "alarm",
+    "row": 5572,
+    "signal": "misses up",
+    "date": "2022-02-24"
+   },
+   {
+    "event": "deploy",
+    "row": 5757,
+    "start": 5573,
+    "fix": "retrain",
+    "q": 2.081299970103785,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.141006626231571,
+      "error_ok": false,
+      "error_upper": 0.32812365803266635,
+      "coverage_ok": true,
+      "coverage_lower": 0.8012802069575176,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.133543987935611,
+      "error_ok": false,
+      "error_upper": 0.01604959439645435,
+      "coverage_ok": true,
+      "coverage_lower": 0.8012802069575176,
+      "coverage_method": "iid",
+      "accepted": false
+     }
+    ],
+    "cost": 22839,
+    "before_q": 2.2885917294784557,
+    "date": "2022-11-17"
+   },
+   {
+    "event": "reference",
+    "row": 5882,
+    "threshold": 10.717724449368788,
+    "date": "2023-05-19"
+   },
+   {
+    "event": "alarm",
+    "row": 5924,
+    "signal": "misses up",
+    "date": "2023-07-21"
+   },
+   {
+    "event": "deploy",
+    "row": 6109,
+    "start": 5925,
+    "fix": "retrain",
+    "q": 1.7648299356322137,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.282907364187995,
+      "error_ok": false,
+      "error_upper": 0.9690848698452235,
+      "coverage_ok": false,
+      "coverage_lower": 0.7118650844593979,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 1.2019442553841513,
+      "error_ok": true,
+      "error_upper": -0.043835075577663016,
+      "coverage_ok": false,
+      "coverage_lower": 0.5949174526206142,
+      "coverage_method": "iid",
+      "accepted": false
+     }
+    ],
+    "cost": 26913,
+    "before_q": 2.081299970103785,
+    "date": "2024-04-16"
+   },
+   {
+    "event": "reference",
+    "row": 6234,
+    "threshold": 8.725110070612644,
+    "date": "2024-10-14"
+   },
+   {
+    "event": "alarm",
+    "row": 6280,
+    "signal": "errors up",
+    "date": "2024-12-18"
+   },
+   {
+    "event": "deploy",
+    "row": 6465,
+    "start": 6281,
+    "fix": "recalibrate",
+    "q": 2.0566243740703616,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.0566243740703616,
+      "error_ok": true,
+      "error_upper": -0.1067294572679145,
+      "coverage_ok": true,
+      "coverage_lower": 0.9108037498411201,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.7648299356322137,
+    "date": "2025-09-17"
+   },
+   {
+    "event": "reference",
+    "row": 6590,
+    "threshold": 11.98410143430909,
+    "date": "2026-03-18"
+   },
+   {
+    "event": "alarm",
+    "row": 6752,
+    "signal": "errors up",
+    "date": "2026-11-06"
+   }
+  ]
+ },
+ {
+  "policy": "nexus_iid",
+  "seed": 1,
+  "events": [
+   {
+    "event": "alarm",
+    "row": 1796,
+    "signal": "errors up",
+    "date": "2007-02-27"
+   },
+   {
+    "event": "deploy",
+    "row": 1981,
+    "start": 1797,
+    "fix": "recalibrate",
+    "q": 1.9447538938456599,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.9447538938456599,
+      "error_ok": true,
+      "error_upper": -0.252641225518333,
+      "coverage_ok": true,
+      "coverage_lower": 0.8725419844170297,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.54734948195132,
+    "date": "2007-11-19"
+   },
+   {
+    "event": "reference",
+    "row": 2106,
+    "threshold": 9.990403641426713,
+    "date": "2008-05-20"
+   },
+   {
+    "event": "alarm",
+    "row": 2189,
+    "signal": "misses up",
+    "date": "2008-09-17"
+   },
+   {
+    "event": "deploy",
+    "row": 2374,
+    "start": 2190,
+    "fix": "recalibrate",
+    "q": 2.7047757653020224,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.7047757653020224,
+      "error_ok": true,
+      "error_upper": -0.12345191750417606,
+      "coverage_ok": true,
+      "coverage_lower": 0.9704869503929601,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.9447538938456599,
+    "date": "2009-06-12"
+   },
+   {
+    "event": "reference",
+    "row": 2499,
+    "threshold": 7.67741293480239,
+    "date": "2009-12-09"
+   },
+   {
+    "event": "alarm",
+    "row": 2515,
+    "signal": "errors up",
+    "date": "2010-01-04"
+   },
+   {
+    "event": "deploy",
+    "row": 2700,
+    "start": 2516,
+    "fix": "recalibrate",
+    "q": 1.7576840995173129,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.7576840995173129,
+      "error_ok": true,
+      "error_upper": -0.25335942295321434,
+      "coverage_ok": true,
+      "coverage_lower": 0.8977466223567255,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.7047757653020224,
+    "date": "2010-09-28"
+   },
+   {
+    "event": "reference",
+    "row": 2825,
+    "threshold": 7.948245998710833,
+    "date": "2011-03-28"
+   },
+   {
+    "event": "alarm",
+    "row": 2912,
+    "signal": "misses up",
+    "date": "2011-08-01"
+   },
+   {
+    "event": "deploy",
+    "row": 3097,
+    "start": 2913,
+    "fix": "recalibrate",
+    "q": 1.8446343209008615,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.8446343209008615,
+      "error_ok": true,
+      "error_upper": -2.9758448810637486,
+      "coverage_ok": true,
+      "coverage_lower": 0.92428920625017,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.7576840995173129,
+    "date": "2012-04-25"
+   },
+   {
+    "event": "reference",
+    "row": 3222,
+    "threshold": 11.727312387691313,
+    "date": "2012-10-22"
+   },
+   {
+    "event": "alarm",
+    "row": 3269,
+    "signal": "errors up",
+    "date": "2013-01-02"
+   },
+   {
+    "event": "deploy",
+    "row": 3454,
+    "start": 3270,
+    "fix": "recalibrate",
+    "q": 1.7422118963780184,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.7422118963780184,
+      "error_ok": true,
+      "error_upper": -0.0294219102450885,
+      "coverage_ok": true,
+      "coverage_lower": 0.8725419844170297,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.8446343209008615,
+    "date": "2013-09-26"
+   },
+   {
+    "event": "reference",
+    "row": 3579,
+    "threshold": 9.725146294104093,
+    "date": "2014-03-27"
+   },
+   {
+    "event": "alarm",
+    "row": 3767,
+    "signal": "errors up",
+    "date": "2014-12-23"
+   },
+   {
+    "event": "deploy",
+    "row": 3952,
+    "start": 3768,
+    "fix": "recalibrate",
+    "q": 1.719533443649267,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.719533443649267,
+      "error_ok": true,
+      "error_upper": -0.04159607183367191,
+      "coverage_ok": true,
+      "coverage_lower": 0.8128338902211437,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.7422118963780184,
+    "date": "2015-09-18"
+   },
+   {
+    "event": "reference",
+    "row": 4077,
+    "threshold": 9.864376763232022,
+    "date": "2016-03-18"
+   },
+   {
+    "event": "alarm",
+    "row": 4150,
+    "signal": "errors up",
+    "date": "2016-07-01"
+   },
+   {
+    "event": "deploy",
+    "row": 4335,
+    "start": 4151,
+    "fix": "retrain",
+    "q": 1.656794259555771,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.711836103860944,
+      "error_ok": false,
+      "error_upper": 0.07404419738247658,
+      "coverage_ok": true,
+      "coverage_lower": 0.8362823767241852,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.10036863405209,
+      "error_ok": false,
+      "error_upper": 0.008194245552631076,
+      "coverage_ok": true,
+      "coverage_lower": 0.8850147443920791,
+      "coverage_method": "iid",
+      "accepted": false
+     }
+    ],
+    "cost": 35449,
+    "before_q": 1.719533443649267,
+    "date": "2017-03-28"
+   },
+   {
+    "event": "reference",
+    "row": 4460,
+    "threshold": 8.00160005161715,
+    "date": "2017-09-25"
+   },
+   {
+    "event": "alarm",
+    "row": 4503,
+    "signal": "misses up",
+    "date": "2017-11-24"
+   },
+   {
+    "event": "deploy",
+    "row": 4688,
+    "start": 4504,
+    "fix": "retrain",
+    "q": 1.6086994342254688,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.3769981302848677,
+      "error_ok": false,
+      "error_upper": 0.018028727122050642,
+      "coverage_ok": true,
+      "coverage_lower": 0.9108037498411201,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.0964500290862786,
+      "error_ok": false,
+      "error_upper": 0.04043795555813824,
+      "coverage_ok": true,
+      "coverage_lower": 0.8850147443920791,
+      "coverage_method": "iid",
+      "accepted": false
+     }
+    ],
+    "cost": 75025,
+    "before_q": 1.656794259555771,
+    "date": "2018-08-21"
+   },
+   {
+    "event": "reference",
+    "row": 4813,
+    "threshold": 10.92188849496911,
+    "date": "2019-02-21"
+   },
+   {
+    "event": "alarm",
+    "row": 4941,
+    "signal": "misses up",
+    "date": "2019-08-23"
+   },
+   {
+    "event": "deploy",
+    "row": 5126,
+    "start": 4942,
+    "fix": "retrain",
+    "q": 4.003314078564121,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.496899057617085,
+      "error_ok": true,
+      "error_upper": -0.2476285421991271,
+      "coverage_ok": false,
+      "coverage_lower": 0.7448551191105379,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 1.8483914035017714,
+      "error_ok": false,
+      "error_upper": 1.272278688577302,
+      "coverage_ok": false,
+      "coverage_lower": 0.5332465200204253,
+      "coverage_method": "iid",
+      "accepted": false
+     }
+    ],
+    "cost": 25167,
+    "before_q": 1.6086994342254688,
+    "date": "2020-05-19"
+   },
+   {
+    "event": "reference",
+    "row": 5251,
+    "threshold": 10.88552872566547,
+    "date": "2020-11-13"
+   },
+   {
+    "event": "alarm",
+    "row": 5983,
+    "signal": "errors down",
+    "date": "2023-10-13"
+   },
+   {
+    "event": "deploy",
+    "row": 6168,
+    "start": 5984,
+    "fix": "recalibrate",
+    "q": 1.4779187408007801,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.4779187408007801,
+      "error_ok": true,
+      "error_upper": -0.03675168399380152,
+      "coverage_ok": true,
+      "coverage_lower": 0.8128338902211437,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 4.003314078564121,
+    "date": "2024-07-11"
+   },
+   {
+    "event": "reference",
+    "row": 6293,
+    "threshold": 10.658461617186713,
+    "date": "2025-01-08"
+   },
+   {
+    "event": "alarm",
+    "row": 6356,
+    "signal": "errors up",
+    "date": "2025-04-10"
+   },
+   {
+    "event": "deploy",
+    "row": 6541,
+    "start": 6357,
+    "fix": "recalibrate",
+    "q": 1.4407705830064614,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.4407705830064614,
+      "error_ok": true,
+      "error_upper": -0.014575905167935402,
+      "coverage_ok": true,
+      "coverage_lower": 0.8128338902211437,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.4779187408007801,
+    "date": "2026-01-06"
+   },
+   {
+    "event": "reference",
+    "row": 6666,
+    "threshold": 10.223084916204721,
+    "date": "2026-07-08"
+   },
+   {
+    "event": "alarm",
+    "row": 6751,
+    "signal": "errors up",
+    "date": "2026-11-05"
+   }
+  ]
+ },
+ {
+  "policy": "nexus_iid",
+  "seed": 2,
+  "events": [
+   {
+    "event": "alarm",
+    "row": 1790,
+    "signal": "misses up",
+    "date": "2007-02-16"
+   },
+   {
+    "event": "deploy",
+    "row": 1975,
+    "start": 1791,
+    "fix": "recalibrate",
+    "q": 2.0103471055222473,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.0103471055222473,
+      "error_ok": true,
+      "error_upper": -0.255399160582505,
+      "coverage_ok": true,
+      "coverage_lower": 0.8482045713864065,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.5376683291140962,
+    "date": "2007-11-09"
+   },
+   {
+    "event": "reference",
+    "row": 2100,
+    "threshold": 9.592990710421542,
+    "date": "2008-05-12"
+   },
+   {
+    "event": "alarm",
+    "row": 2190,
+    "signal": "misses up",
+    "date": "2008-09-18"
+   },
+   {
+    "event": "deploy",
+    "row": 2375,
+    "start": 2191,
+    "fix": "recalibrate",
+    "q": 2.6009584630722165,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.6009584630722165,
+      "error_ok": true,
+      "error_upper": -0.09442327879835527,
+      "coverage_ok": true,
+      "coverage_lower": 0.9704869503929601,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.0103471055222473,
+    "date": "2009-06-15"
+   },
+   {
+    "event": "reference",
+    "row": 2500,
+    "threshold": 7.561794183661551,
+    "date": "2009-12-10"
+   },
+   {
+    "event": "alarm",
+    "row": 2527,
+    "signal": "errors up",
+    "date": "2010-01-21"
+   },
+   {
+    "event": "deploy",
+    "row": 2712,
+    "start": 2528,
+    "fix": "recalibrate",
+    "q": 1.799567514978575,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.799567514978575,
+      "error_ok": true,
+      "error_upper": -0.10140275145369464,
+      "coverage_ok": true,
+      "coverage_lower": 0.8977466223567255,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.6009584630722165,
+    "date": "2010-10-14"
+   },
+   {
+    "event": "reference",
+    "row": 2837,
+    "threshold": 7.390817044531134,
+    "date": "2011-04-13"
+   },
+   {
+    "event": "alarm",
+    "row": 2912,
+    "signal": "misses up",
+    "date": "2011-08-01"
+   },
+   {
+    "event": "deploy",
+    "row": 3097,
+    "start": 2913,
+    "fix": "recalibrate",
+    "q": 1.9261837351521485,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.9261837351521485,
+      "error_ok": true,
+      "error_upper": -2.9865160001908193,
+      "coverage_ok": true,
+      "coverage_lower": 0.9108037498411201,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.799567514978575,
+    "date": "2012-04-25"
+   },
+   {
+    "event": "reference",
+    "row": 3222,
+    "threshold": 12.343646758494087,
+    "date": "2012-10-22"
+   },
+   {
+    "event": "alarm",
+    "row": 3242,
+    "signal": "errors up",
+    "date": "2012-11-21"
+   },
+   {
+    "event": "deploy",
+    "row": 3427,
+    "start": 3243,
+    "fix": "recalibrate",
+    "q": 1.885268887733556,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.885268887733556,
+      "error_ok": true,
+      "error_upper": -0.01656033962598022,
+      "coverage_ok": true,
+      "coverage_lower": 0.860282880786954,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.9261837351521485,
+    "date": "2013-08-19"
+   },
+   {
+    "event": "reference",
+    "row": 3552,
+    "threshold": 9.609335572112702,
+    "date": "2014-02-18"
+   },
+   {
+    "event": "alarm",
+    "row": 3766,
+    "signal": "errors up",
+    "date": "2014-12-22"
+   },
+   {
+    "event": "deploy",
+    "row": 3951,
+    "start": 3767,
+    "fix": "fine_tune",
+    "q": 2.312252553710615,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.892214990987391,
+      "error_ok": false,
+      "error_upper": 0.00603254927952869,
+      "coverage_ok": true,
+      "coverage_lower": 0.8482045713864065,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.312252553710615,
+      "error_ok": true,
+      "error_upper": -0.048718214008563965,
+      "coverage_ok": true,
+      "coverage_lower": 0.8977466223567255,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 15000,
+    "before_q": 1.885268887733556,
+    "date": "2015-09-17"
+   },
+   {
+    "event": "reference",
+    "row": 4076,
+    "threshold": 11.158634619892055,
+    "date": "2016-03-17"
+   },
+   {
+    "event": "alarm",
+    "row": 4169,
+    "signal": "errors down",
+    "date": "2016-07-29"
+   },
+   {
+    "event": "deploy",
+    "row": 4354,
+    "start": 4170,
+    "fix": "fine_tune",
+    "q": 2.5275974872210503,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.5720646351441323,
+      "error_ok": false,
+      "error_upper": 0.003051874594711332,
+      "coverage_ok": true,
+      "coverage_lower": 0.9108037498411201,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.5275974872210503,
+      "error_ok": true,
+      "error_upper": -0.034833012049790925,
+      "coverage_ok": true,
+      "coverage_lower": 0.9534401885464611,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 15000,
+    "before_q": 2.312252553710615,
+    "date": "2017-04-25"
+   },
+   {
+    "event": "reference",
+    "row": 4479,
+    "threshold": 7.508285778264508,
+    "date": "2017-10-20"
+   },
+   {
+    "event": "alarm",
+    "row": 4503,
+    "signal": "misses up",
+    "date": "2017-11-24"
+   },
+   {
+    "event": "deploy",
+    "row": 4688,
+    "start": 4504,
+    "fix": "recalibrate",
+    "q": 2.2851307546496766,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.2851307546496766,
+      "error_ok": true,
+      "error_upper": -0.055790622033539544,
+      "coverage_ok": true,
+      "coverage_lower": 0.860282880786954,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.5275974872210503,
+    "date": "2018-08-21"
+   },
+   {
+    "event": "reference",
+    "row": 4813,
+    "threshold": 14.9414565695748,
+    "date": "2019-02-21"
+   },
+   {
+    "event": "alarm",
+    "row": 4941,
+    "signal": "misses up",
+    "date": "2019-08-23"
+   },
+   {
+    "event": "deploy",
+    "row": 5126,
+    "start": 4942,
+    "fix": "retrain",
+    "q": 4.05961658939501,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.7712799326342752,
+      "error_ok": false,
+      "error_upper": 0.862690469898509,
+      "coverage_ok": false,
+      "coverage_lower": 0.5639163591800627,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 1.5022196352841037,
+      "error_ok": false,
+      "error_upper": 0.06330406309655279,
+      "coverage_ok": false,
+      "coverage_lower": 0.6262716491542051,
+      "coverage_method": "iid",
+      "accepted": false
+     }
+    ],
+    "cost": 24973,
+    "before_q": 2.2851307546496766,
+    "date": "2020-05-19"
+   },
+   {
+    "event": "reference",
+    "row": 5251,
+    "threshold": 10.885528725684246,
+    "date": "2020-11-13"
+   },
+   {
+    "event": "alarm",
+    "row": 5974,
+    "signal": "errors down",
+    "date": "2023-10-02"
+   },
+   {
+    "event": "deploy",
+    "row": 6159,
+    "start": 5975,
+    "fix": "recalibrate",
+    "q": 1.4074552248696561,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.4074552248696561,
+      "error_ok": true,
+      "error_upper": -0.05826937341937771,
+      "coverage_ok": true,
+      "coverage_lower": 0.8128338902211437,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 4.05961658939501,
+    "date": "2024-06-27"
+   },
+   {
+    "event": "reference",
+    "row": 6284,
+    "threshold": 8.707833165266864,
+    "date": "2024-12-24"
+   },
+   {
+    "event": "alarm",
+    "row": 6354,
+    "signal": "misses up",
+    "date": "2025-04-08"
+   },
+   {
+    "event": "deploy",
+    "row": 6539,
+    "start": 6355,
+    "fix": "recalibrate",
+    "q": 1.7633004463754038,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.7633004463754038,
+      "error_ok": true,
+      "error_upper": -0.0031825373101688065,
+      "coverage_ok": true,
+      "coverage_lower": 0.860282880786954,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.4074552248696561,
+    "date": "2026-01-02"
+   },
+   {
+    "event": "reference",
+    "row": 6664,
+    "threshold": 10.698183401227851,
+    "date": "2026-07-06"
+   },
+   {
+    "event": "alarm",
+    "row": 6751,
+    "signal": "errors up",
+    "date": "2026-11-05"
+   }
+  ]
+ },
+ {
+  "policy": "nexus_iid",
+  "seed": 3,
+  "events": [
+   {
+    "event": "alarm",
+    "row": 1796,
+    "signal": "errors up",
+    "date": "2007-02-27"
+   },
+   {
+    "event": "deploy",
+    "row": 1981,
+    "start": 1797,
+    "fix": "recalibrate",
+    "q": 1.9738494342534707,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.9738494342534707,
+      "error_ok": true,
+      "error_upper": -0.24507446355636336,
+      "coverage_ok": true,
+      "coverage_lower": 0.8482045713864065,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.5366383995153725,
+    "date": "2007-11-19"
+   },
+   {
+    "event": "reference",
+    "row": 2106,
+    "threshold": 9.59299071042858,
+    "date": "2008-05-20"
+   },
+   {
+    "event": "alarm",
+    "row": 2191,
+    "signal": "misses up",
+    "date": "2008-09-19"
+   },
+   {
+    "event": "deploy",
+    "row": 2376,
+    "start": 2192,
+    "fix": "recalibrate",
+    "q": 2.6523515344154966,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.6523515344154966,
+      "error_ok": true,
+      "error_upper": -0.11075934038810245,
+      "coverage_ok": true,
+      "coverage_lower": 0.9704869503929601,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.9738494342534707,
+    "date": "2009-06-16"
+   },
+   {
+    "event": "reference",
+    "row": 2501,
+    "threshold": 7.509881943036962,
+    "date": "2009-12-11"
+   },
+   {
+    "event": "alarm",
+    "row": 2528,
+    "signal": "errors up",
+    "date": "2010-01-22"
+   },
+   {
+    "event": "deploy",
+    "row": 2713,
+    "start": 2529,
+    "fix": "recalibrate",
+    "q": 1.8653539793838683,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.8653539793838683,
+      "error_ok": true,
+      "error_upper": -0.07305166426242497,
+      "coverage_ok": true,
+      "coverage_lower": 0.92428920625017,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.6523515344154966,
+    "date": "2010-10-15"
+   },
+   {
+    "event": "reference",
+    "row": 2838,
+    "threshold": 6.724367907099358,
+    "date": "2011-04-14"
+   },
+   {
+    "event": "alarm",
+    "row": 2915,
+    "signal": "misses up",
+    "date": "2011-08-04"
+   },
+   {
+    "event": "deploy",
+    "row": 3100,
+    "start": 2916,
+    "fix": "recalibrate",
+    "q": 1.8856475029406647,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.8856475029406647,
+      "error_ok": true,
+      "error_upper": -2.7645941872088624,
+      "coverage_ok": true,
+      "coverage_lower": 0.9108037498411201,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.8653539793838683,
+    "date": "2012-04-30"
+   },
+   {
+    "event": "reference",
+    "row": 3225,
+    "threshold": 12.288283066103894,
+    "date": "2012-10-25"
+   },
+   {
+    "event": "alarm",
+    "row": 3269,
+    "signal": "errors up",
+    "date": "2013-01-02"
+   },
+   {
+    "event": "deploy",
+    "row": 3454,
+    "start": 3270,
+    "fix": "recalibrate",
+    "q": 1.6671179598598007,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.6671179598598007,
+      "error_ok": true,
+      "error_upper": -0.017600921084676133,
+      "coverage_ok": true,
+      "coverage_lower": 0.8725419844170297,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.8856475029406647,
+    "date": "2013-09-26"
+   },
+   {
+    "event": "reference",
+    "row": 3579,
+    "threshold": 9.683162768819724,
+    "date": "2014-03-27"
+   },
+   {
+    "event": "alarm",
+    "row": 3767,
+    "signal": "errors up",
+    "date": "2014-12-23"
+   },
+   {
+    "event": "deploy",
+    "row": 3952,
+    "start": 3768,
+    "fix": "recalibrate",
+    "q": 1.7863671740032898,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.7863671740032898,
+      "error_ok": true,
+      "error_upper": -0.042184748140426276,
+      "coverage_ok": true,
+      "coverage_lower": 0.8362823767241852,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.6671179598598007,
+    "date": "2015-09-18"
+   },
+   {
+    "event": "reference",
+    "row": 4077,
+    "threshold": 10.062166990579234,
+    "date": "2016-03-18"
+   },
+   {
+    "event": "alarm",
+    "row": 4151,
+    "signal": "errors up",
+    "date": "2016-07-05"
+   },
+   {
+    "event": "deploy",
+    "row": 4336,
+    "start": 4152,
+    "fix": "retrain",
+    "q": 1.6754445000457672,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.6913289348504426,
+      "error_ok": false,
+      "error_upper": 0.07321741927570107,
+      "coverage_ok": true,
+      "coverage_lower": 0.8362823767241852,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.168644803973427,
+      "error_ok": false,
+      "error_upper": 0.014251654835348071,
+      "coverage_ok": true,
+      "coverage_lower": 0.8977466223567255,
+      "coverage_method": "iid",
+      "accepted": false
+     }
+    ],
+    "cost": 49611,
+    "before_q": 1.7863671740032898,
+    "date": "2017-03-29"
+   },
+   {
+    "event": "reference",
+    "row": 4461,
+    "threshold": 7.3396706412387775,
+    "date": "2017-09-26"
+   },
+   {
+    "event": "alarm",
+    "row": 4508,
+    "signal": "errors up",
+    "date": "2017-12-01"
+   },
+   {
+    "event": "deploy",
+    "row": 4693,
+    "start": 4509,
+    "fix": "fine_tune",
+    "q": 2.0215065280935405,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.7586019416943204,
+      "error_ok": false,
+      "error_upper": 0.04053816306099331,
+      "coverage_ok": true,
+      "coverage_lower": 0.9534401885464611,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.0215065280935405,
+      "error_ok": true,
+      "error_upper": -0.032050881749572074,
+      "coverage_ok": true,
+      "coverage_lower": 0.8977466223567255,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 15000,
+    "before_q": 1.6754445000457672,
+    "date": "2018-08-28"
+   },
+   {
+    "event": "reference",
+    "row": 4818,
+    "threshold": 12.917371042891702,
+    "date": "2019-02-28"
+   },
+   {
+    "event": "alarm",
+    "row": 4942,
+    "signal": "misses up",
+    "date": "2019-08-26"
+   },
+   {
+    "event": "deploy",
+    "row": 5127,
+    "start": 4943,
+    "fix": "retrain",
+    "q": 3.599234866836187,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.7027474636511089,
+      "error_ok": false,
+      "error_upper": 0.17852887159974423,
+      "coverage_ok": false,
+      "coverage_lower": 0.7118650844593979,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 1.5496460595583856,
+      "error_ok": false,
+      "error_upper": 0.7233655336131026,
+      "coverage_ok": false,
+      "coverage_lower": 0.4728406262204995,
+      "coverage_method": "iid",
+      "accepted": false
+     }
+    ],
+    "cost": 25943,
+    "before_q": 2.0215065280935405,
+    "date": "2020-05-20"
+   },
+   {
+    "event": "reference",
+    "row": 5252,
+    "threshold": 10.885528725679585,
+    "date": "2020-11-16"
+   },
+   {
+    "event": "alarm",
+    "row": 5630,
+    "signal": "misses up",
+    "date": "2022-05-18"
+   },
+   {
+    "event": "deploy",
+    "row": 5815,
+    "start": 5631,
+    "fix": "fine_tune",
+    "q": 2.22369189610813,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.0119914340165526,
+      "error_ok": false,
+      "error_upper": 0.7281220988825072,
+      "coverage_ok": false,
+      "coverage_lower": 0.7784630916814886,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.22369189610813,
+      "error_ok": true,
+      "error_upper": -0.006213122424549439,
+      "coverage_ok": true,
+      "coverage_lower": 0.860282880786954,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 15000,
+    "before_q": 3.599234866836187,
+    "date": "2023-02-13"
+   },
+   {
+    "event": "reference",
+    "row": 5940,
+    "threshold": 12.310175927313587,
+    "date": "2023-08-14"
+   },
+   {
+    "event": "alarm",
+    "row": 6012,
+    "signal": "errors up",
+    "date": "2023-11-24"
+   },
+   {
+    "event": "deploy",
+    "row": 6197,
+    "start": 6013,
+    "fix": "recalibrate",
+    "q": 1.6834524121238432,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.6834524121238432,
+      "error_ok": true,
+      "error_upper": -1.0910739383999908,
+      "coverage_ok": true,
+      "coverage_lower": 0.8128338902211437,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.22369189610813,
+    "date": "2024-08-21"
+   },
+   {
+    "event": "reference",
+    "row": 6322,
+    "threshold": 10.394070408505453,
+    "date": "2025-02-21"
+   },
+   {
+    "event": "alarm",
+    "row": 6354,
+    "signal": "errors up",
+    "date": "2025-04-08"
+   },
+   {
+    "event": "deploy",
+    "row": 6539,
+    "start": 6355,
+    "fix": "retrain",
+    "q": 1.4775327656278914,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.867152762669514,
+      "error_ok": false,
+      "error_upper": 0.13424901390667876,
+      "coverage_ok": true,
+      "coverage_lower": 0.8128338902211437,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.1092662122540076,
+      "error_ok": false,
+      "error_upper": 0.04930277959488753,
+      "coverage_ok": false,
+      "coverage_lower": 0.7898260746868396,
+      "coverage_method": "iid",
+      "accepted": false
+     }
+    ],
+    "cost": 25361,
+    "before_q": 1.6834524121238432,
+    "date": "2026-01-02"
+   },
+   {
+    "event": "reference",
+    "row": 6664,
+    "threshold": 10.868035615445976,
+    "date": "2026-07-06"
+   },
+   {
+    "event": "alarm",
+    "row": 6752,
+    "signal": "errors up",
+    "date": "2026-11-06"
+   }
+  ]
+ },
+ {
+  "policy": "nexus_iid",
+  "seed": 4,
+  "events": [
+   {
+    "event": "alarm",
+    "row": 1796,
+    "signal": "errors up",
+    "date": "2007-02-27"
+   },
+   {
+    "event": "deploy",
+    "row": 1981,
+    "start": 1797,
+    "fix": "recalibrate",
+    "q": 1.9988015416078289,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.9988015416078289,
+      "error_ok": true,
+      "error_upper": -0.256322431108192,
+      "coverage_ok": true,
+      "coverage_lower": 0.860282880786954,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.5718351582683645,
+    "date": "2007-11-19"
+   },
+   {
+    "event": "reference",
+    "row": 2106,
+    "threshold": 10.205153099324091,
+    "date": "2008-05-20"
+   },
+   {
+    "event": "alarm",
+    "row": 2189,
+    "signal": "misses up",
+    "date": "2008-09-17"
+   },
+   {
+    "event": "deploy",
+    "row": 2374,
+    "start": 2190,
+    "fix": "recalibrate",
+    "q": 2.8223946582871515,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.8223946582871515,
+      "error_ok": true,
+      "error_upper": -0.12387625712431133,
+      "coverage_ok": true,
+      "coverage_lower": 0.9704869503929601,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.9988015416078289,
+    "date": "2009-06-12"
+   },
+   {
+    "event": "reference",
+    "row": 2499,
+    "threshold": 7.717181884127028,
+    "date": "2009-12-09"
+   },
+   {
+    "event": "alarm",
+    "row": 2527,
+    "signal": "errors up",
+    "date": "2010-01-21"
+   },
+   {
+    "event": "deploy",
+    "row": 2712,
+    "start": 2528,
+    "fix": "recalibrate",
+    "q": 1.8833248923395598,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.8833248923395598,
+      "error_ok": true,
+      "error_upper": -0.1021415913231145,
+      "coverage_ok": true,
+      "coverage_lower": 0.8977466223567255,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.8223946582871515,
+    "date": "2010-10-14"
+   },
+   {
+    "event": "reference",
+    "row": 2837,
+    "threshold": 7.174248709517609,
+    "date": "2011-04-13"
+   },
+   {
+    "event": "alarm",
+    "row": 2915,
+    "signal": "misses up",
+    "date": "2011-08-04"
+   },
+   {
+    "event": "deploy",
+    "row": 3100,
+    "start": 2916,
+    "fix": "recalibrate",
+    "q": 1.907804914538395,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.907804914538395,
+      "error_ok": true,
+      "error_upper": -2.756349136616077,
+      "coverage_ok": true,
+      "coverage_lower": 0.92428920625017,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.8833248923395598,
+    "date": "2012-04-30"
+   },
+   {
+    "event": "reference",
+    "row": 3225,
+    "threshold": 11.733465013766551,
+    "date": "2012-10-25"
+   },
+   {
+    "event": "alarm",
+    "row": 3269,
+    "signal": "errors up",
+    "date": "2013-01-02"
+   },
+   {
+    "event": "deploy",
+    "row": 3454,
+    "start": 3270,
+    "fix": "recalibrate",
+    "q": 1.759454537748997,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.759454537748997,
+      "error_ok": true,
+      "error_upper": -0.030069832357349502,
+      "coverage_ok": true,
+      "coverage_lower": 0.8725419844170297,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.907804914538395,
+    "date": "2013-09-26"
+   },
+   {
+    "event": "reference",
+    "row": 3579,
+    "threshold": 9.756297265074238,
+    "date": "2014-03-27"
+   },
+   {
+    "event": "alarm",
+    "row": 3767,
+    "signal": "errors up",
+    "date": "2014-12-23"
+   },
+   {
+    "event": "deploy",
+    "row": 3952,
+    "start": 3768,
+    "fix": "recalibrate",
+    "q": 1.710737304276206,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.710737304276206,
+      "error_ok": true,
+      "error_upper": -0.048706541243768345,
+      "coverage_ok": true,
+      "coverage_lower": 0.8012802069575176,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.759454537748997,
+    "date": "2015-09-18"
+   },
+   {
+    "event": "reference",
+    "row": 4077,
+    "threshold": 9.303026950098921,
+    "date": "2016-03-18"
+   },
+   {
+    "event": "alarm",
+    "row": 4150,
+    "signal": "errors up",
+    "date": "2016-07-01"
+   },
+   {
+    "event": "deploy",
+    "row": 4335,
+    "start": 4151,
+    "fix": "retrain",
+    "q": 1.814863908394998,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.7637476006448616,
+      "error_ok": false,
+      "error_upper": 0.07401686034974123,
+      "coverage_ok": true,
+      "coverage_lower": 0.8362823767241852,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.1304144535179326,
+      "error_ok": false,
+      "error_upper": 0.0021216790490589596,
+      "coverage_ok": true,
+      "coverage_lower": 0.8850147443920791,
+      "coverage_method": "iid",
+      "accepted": false
+     }
+    ],
+    "cost": 45537,
+    "before_q": 1.710737304276206,
+    "date": "2017-03-28"
+   },
+   {
+    "event": "reference",
+    "row": 4460,
+    "threshold": 8.109754566703659,
+    "date": "2017-09-25"
+   },
+   {
+    "event": "alarm",
+    "row": 4508,
+    "signal": "errors up",
+    "date": "2017-12-01"
+   },
+   {
+    "event": "deploy",
+    "row": 4693,
+    "start": 4509,
+    "fix": "fine_tune",
+    "q": 1.9765850302812376,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.5740150473669328,
+      "error_ok": false,
+      "error_upper": 0.01173906113856446,
+      "coverage_ok": true,
+      "coverage_lower": 0.9383807996039593,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 1.9765850302812376,
+      "error_ok": true,
+      "error_upper": -0.012044790798428698,
+      "coverage_ok": true,
+      "coverage_lower": 0.9108037498411201,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 15000,
+    "before_q": 1.814863908394998,
+    "date": "2018-08-28"
+   },
+   {
+    "event": "reference",
+    "row": 4818,
+    "threshold": 11.415119284474194,
+    "date": "2019-02-28"
+   },
+   {
+    "event": "alarm",
+    "row": 4941,
+    "signal": "misses up",
+    "date": "2019-08-23"
+   },
+   {
+    "event": "deploy",
+    "row": 5126,
+    "start": 4942,
+    "fix": "retrain",
+    "q": 4.5416236180439995,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.6923381666283737,
+      "error_ok": true,
+      "error_upper": -0.026318277469754736,
+      "coverage_ok": false,
+      "coverage_lower": 0.679397189408633,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 1.538980993751521,
+      "error_ok": false,
+      "error_upper": 0.6622182698698769,
+      "coverage_ok": false,
+      "coverage_lower": 0.40386503941870344,
+      "coverage_method": "iid",
+      "accepted": false
+     }
+    ],
+    "cost": 25749,
+    "before_q": 1.9765850302812376,
+    "date": "2020-05-19"
+   },
+   {
+    "event": "reference",
+    "row": 5251,
+    "threshold": 10.194312610633876,
+    "date": "2020-11-13"
+   },
+   {
+    "event": "alarm",
+    "row": 5753,
+    "signal": "misses up",
+    "date": "2022-11-11"
+   },
+   {
+    "event": "deploy",
+    "row": 5938,
+    "start": 5754,
+    "fix": "recalibrate",
+    "q": 2.1612136817158447,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.1612136817158447,
+      "error_ok": true,
+      "error_upper": -2.165080138949776,
+      "coverage_ok": true,
+      "coverage_lower": 0.92428920625017,
+      "coverage_method": "iid",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 4.5416236180439995,
+    "date": "2023-08-10"
+   },
+   {
+    "event": "reference",
+    "row": 6063,
+    "threshold": 8.425682116410712,
+    "date": "2024-02-08"
+   },
+   {
+    "event": "alarm",
+    "row": 6183,
+    "signal": "errors up",
+    "date": "2024-08-01"
+   },
+   {
+    "event": "deploy",
+    "row": 6368,
+    "start": 6184,
+    "fix": "retrain",
+    "q": 1.7593817983740174,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.5684350458573584,
+      "error_ok": false,
+      "error_upper": 0.20945562499236386,
+      "coverage_ok": false,
+      "coverage_lower": 0.7671841649934806,
+      "coverage_method": "iid",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 1.8747194881698843,
+      "error_ok": true,
+      "error_upper": -0.1506813758725033,
+      "coverage_ok": false,
+      "coverage_lower": 0.7898260746868396,
+      "coverage_method": "iid",
+      "accepted": false
+     }
+    ],
+    "cost": 22645,
+    "before_q": 2.1612136817158447,
+    "date": "2025-04-29"
+   },
+   {
+    "event": "reference",
+    "row": 6493,
+    "threshold": 10.768069440099136,
+    "date": "2025-10-27"
+   },
+   {
+    "event": "alarm",
+    "row": 6751,
+    "signal": "errors up",
+    "date": "2026-11-05"
+   }
+  ]
+ },
+ {
+  "policy": "nexus_block",
+  "seed": 0,
+  "events": [
+   {
+    "event": "alarm",
+    "row": 1796,
+    "signal": "errors up",
+    "date": "2007-02-27"
+   },
+   {
+    "event": "deploy",
+    "row": 1981,
+    "start": 1797,
+    "fix": "recalibrate",
+    "q": 1.983264677445345,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.983264677445345,
+      "error_ok": true,
+      "error_upper": -0.2226968387796792,
+      "coverage_ok": true,
+      "coverage_lower": 0.8695833333333333,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.5648237534956984,
+    "date": "2007-11-19"
+   },
+   {
+    "event": "reference",
+    "row": 2106,
+    "threshold": 10.358033269949718,
+    "date": "2008-05-20"
+   },
+   {
+    "event": "alarm",
+    "row": 2190,
+    "signal": "misses up",
+    "date": "2008-09-18"
+   },
+   {
+    "event": "deploy",
+    "row": 2375,
+    "start": 2191,
+    "fix": "recalibrate",
+    "q": 2.7584414591958524,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.7584414591958524,
+      "error_ok": true,
+      "error_upper": -0.09216274828218415,
+      "coverage_ok": true,
+      "coverage_lower": 0.9704869503929601,
+      "coverage_method": "binomial",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.983264677445345,
+    "date": "2009-06-15"
+   },
+   {
+    "event": "reference",
+    "row": 2500,
+    "threshold": 7.805866466282774,
+    "date": "2009-12-10"
+   },
+   {
+    "event": "alarm",
+    "row": 2528,
+    "signal": "errors up",
+    "date": "2010-01-22"
+   },
+   {
+    "event": "deploy",
+    "row": 2713,
+    "start": 2529,
+    "fix": "recalibrate",
+    "q": 1.931915299991369,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.931915299991369,
+      "error_ok": true,
+      "error_upper": -0.0909762642174598,
+      "coverage_ok": true,
+      "coverage_lower": 0.9412499999999999,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.7584414591958524,
+    "date": "2010-10-15"
+   },
+   {
+    "event": "reference",
+    "row": 2838,
+    "threshold": 6.873416752092199,
+    "date": "2011-04-14"
+   },
+   {
+    "event": "alarm",
+    "row": 2915,
+    "signal": "errors up",
+    "date": "2011-08-04"
+   },
+   {
+    "event": "deploy",
+    "row": 3100,
+    "start": 2916,
+    "fix": "recalibrate",
+    "q": 1.877738077258313,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.877738077258313,
+      "error_ok": true,
+      "error_upper": -2.679241073686946,
+      "coverage_ok": true,
+      "coverage_lower": 0.9311666666666667,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.931915299991369,
+    "date": "2012-04-30"
+   },
+   {
+    "event": "reference",
+    "row": 3225,
+    "threshold": 11.344691790876567,
+    "date": "2012-10-25"
+   },
+   {
+    "event": "alarm",
+    "row": 3242,
+    "signal": "errors up",
+    "date": "2012-11-21"
+   },
+   {
+    "event": "deploy",
+    "row": 3427,
+    "start": 3243,
+    "fix": "recalibrate",
+    "q": 1.8480090867280958,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.8480090867280958,
+      "error_ok": true,
+      "error_upper": -0.01575823379879006,
+      "coverage_ok": true,
+      "coverage_lower": 0.8929166666666667,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.877738077258313,
+    "date": "2013-08-19"
+   },
+   {
+    "event": "reference",
+    "row": 3552,
+    "threshold": 8.985862760097197,
+    "date": "2014-02-18"
+   },
+   {
+    "event": "alarm",
+    "row": 3766,
+    "signal": "errors up",
+    "date": "2014-12-22"
+   },
+   {
+    "event": "deploy",
+    "row": 3951,
+    "start": 3767,
+    "fix": "recalibrate",
+    "q": 1.9107311232754474,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.9107311232754474,
+      "error_ok": true,
+      "error_upper": -0.023269949465296424,
+      "coverage_ok": true,
+      "coverage_lower": 0.8320833333333334,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.8480090867280958,
+    "date": "2015-09-17"
+   },
+   {
+    "event": "reference",
+    "row": 4076,
+    "threshold": 9.638612751026304,
+    "date": "2016-03-17"
+   },
+   {
+    "event": "alarm",
+    "row": 4146,
+    "signal": "errors up",
+    "date": "2016-06-27"
+   },
+   {
+    "event": "deploy",
+    "row": 4331,
+    "start": 4147,
+    "fix": "retrain",
+    "q": 1.694678160637536,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.8750319584647712,
+      "error_ok": false,
+      "error_upper": 0.07274449378879229,
+      "coverage_ok": true,
+      "coverage_lower": 0.8750000000000001,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 3.035799668197278,
+      "error_ok": false,
+      "error_upper": 0.04117617196746036,
+      "coverage_ok": true,
+      "coverage_lower": 0.9237499999999998,
+      "coverage_method": "block",
+      "accepted": false
+     }
+    ],
+    "cost": 47089,
+    "before_q": 1.9107311232754474,
+    "date": "2017-03-22"
+   },
+   {
+    "event": "reference",
+    "row": 4456,
+    "threshold": 8.593502260316306,
+    "date": "2017-09-19"
+   },
+   {
+    "event": "alarm",
+    "row": 4508,
+    "signal": "errors up",
+    "date": "2017-12-01"
+   },
+   {
+    "event": "deploy",
+    "row": 4693,
+    "start": 4509,
+    "fix": "fine_tune",
+    "q": 1.6758256872401924,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.6121667934113932,
+      "error_ok": false,
+      "error_upper": 0.056957328928369785,
+      "coverage_ok": true,
+      "coverage_lower": 0.9412499999999999,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 1.6758256872401924,
+      "error_ok": true,
+      "error_upper": -0.03661444778980971,
+      "coverage_ok": true,
+      "coverage_lower": 0.8733333333333334,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 15000,
+    "before_q": 1.694678160637536,
+    "date": "2018-08-28"
+   },
+   {
+    "event": "reference",
+    "row": 4818,
+    "threshold": 10.545592782457685,
+    "date": "2019-02-28"
+   },
+   {
+    "event": "alarm",
+    "row": 4929,
+    "signal": "errors up",
+    "date": "2019-08-07"
+   },
+   {
+    "event": "deploy",
+    "row": 5114,
+    "start": 4930,
+    "fix": "retrain",
+    "q": 2.7161259709182533,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.7503991519124165,
+      "error_ok": false,
+      "error_upper": 0.13758725207460076,
+      "coverage_ok": true,
+      "coverage_lower": 0.8229166666666667,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 1.06143226227214,
+      "error_ok": false,
+      "error_upper": 1.2820523185152393,
+      "coverage_ok": false,
+      "coverage_lower": 0.24291666666666661,
+      "coverage_method": "block",
+      "accepted": false
+     }
+    ],
+    "cost": 22645,
+    "before_q": 1.6758256872401924,
+    "date": "2020-05-01"
+   },
+   {
+    "event": "reference",
+    "row": 5239,
+    "threshold": 11.566095199937013,
+    "date": "2020-10-28"
+   },
+   {
+    "event": "alarm",
+    "row": 6356,
+    "signal": "errors up",
+    "date": "2025-04-10"
+   },
+   {
+    "event": "deploy",
+    "row": 6541,
+    "start": 6357,
+    "fix": "recalibrate",
+    "q": 1.1856425611708097,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.1856425611708097,
+      "error_ok": true,
+      "error_upper": -0.038370904871205855,
+      "coverage_ok": true,
+      "coverage_lower": 0.8191666666666667,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.7161259709182533,
+    "date": "2026-01-06"
+   },
+   {
+    "event": "reference",
+    "row": 6666,
+    "threshold": 10.271464728191045,
+    "date": "2026-07-08"
+   },
+   {
+    "event": "alarm",
+    "row": 6751,
+    "signal": "errors up",
+    "date": "2026-11-05"
+   }
+  ]
+ },
+ {
+  "policy": "nexus_block",
+  "seed": 1,
+  "events": [
+   {
+    "event": "alarm",
+    "row": 1796,
+    "signal": "errors up",
+    "date": "2007-02-27"
+   },
+   {
+    "event": "deploy",
+    "row": 1981,
+    "start": 1797,
+    "fix": "recalibrate",
+    "q": 1.9447538938456599,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.9447538938456599,
+      "error_ok": true,
+      "error_upper": -0.2247031060907224,
+      "coverage_ok": true,
+      "coverage_lower": 0.8929166666666667,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.54734948195132,
+    "date": "2007-11-19"
+   },
+   {
+    "event": "reference",
+    "row": 2106,
+    "threshold": 9.990403641426713,
+    "date": "2008-05-20"
+   },
+   {
+    "event": "alarm",
+    "row": 2189,
+    "signal": "misses up",
+    "date": "2008-09-17"
+   },
+   {
+    "event": "deploy",
+    "row": 2374,
+    "start": 2190,
+    "fix": "recalibrate",
+    "q": 2.7047757653020224,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.7047757653020224,
+      "error_ok": true,
+      "error_upper": -0.1405545724421243,
+      "coverage_ok": true,
+      "coverage_lower": 0.9704869503929601,
+      "coverage_method": "binomial",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.9447538938456599,
+    "date": "2009-06-12"
+   },
+   {
+    "event": "reference",
+    "row": 2499,
+    "threshold": 7.67741293480239,
+    "date": "2009-12-09"
+   },
+   {
+    "event": "alarm",
+    "row": 2515,
+    "signal": "errors up",
+    "date": "2010-01-04"
+   },
+   {
+    "event": "deploy",
+    "row": 2700,
+    "start": 2516,
+    "fix": "recalibrate",
+    "q": 1.7576840995173129,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.7576840995173129,
+      "error_ok": true,
+      "error_upper": -0.25261155879656905,
+      "coverage_ok": true,
+      "coverage_lower": 0.9120833333333334,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.7047757653020224,
+    "date": "2010-09-28"
+   },
+   {
+    "event": "reference",
+    "row": 2825,
+    "threshold": 7.948245998710833,
+    "date": "2011-03-28"
+   },
+   {
+    "event": "alarm",
+    "row": 2912,
+    "signal": "misses up",
+    "date": "2011-08-01"
+   },
+   {
+    "event": "deploy",
+    "row": 3097,
+    "start": 2913,
+    "fix": "recalibrate",
+    "q": 1.8446343209008615,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.8446343209008615,
+      "error_ok": true,
+      "error_upper": -2.8505077926997635,
+      "coverage_ok": true,
+      "coverage_lower": 0.9412499999999999,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.7576840995173129,
+    "date": "2012-04-25"
+   },
+   {
+    "event": "reference",
+    "row": 3222,
+    "threshold": 11.727312387691313,
+    "date": "2012-10-22"
+   },
+   {
+    "event": "alarm",
+    "row": 3269,
+    "signal": "errors up",
+    "date": "2013-01-02"
+   },
+   {
+    "event": "deploy",
+    "row": 3454,
+    "start": 3270,
+    "fix": "recalibrate",
+    "q": 1.7422118963780184,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.7422118963780184,
+      "error_ok": true,
+      "error_upper": -0.025448125705051505,
+      "coverage_ok": true,
+      "coverage_lower": 0.8829166666666667,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.8446343209008615,
+    "date": "2013-09-26"
+   },
+   {
+    "event": "reference",
+    "row": 3579,
+    "threshold": 9.725146294104093,
+    "date": "2014-03-27"
+   },
+   {
+    "event": "alarm",
+    "row": 3767,
+    "signal": "errors up",
+    "date": "2014-12-23"
+   },
+   {
+    "event": "deploy",
+    "row": 3952,
+    "start": 3768,
+    "fix": "recalibrate",
+    "q": 1.719533443649267,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.719533443649267,
+      "error_ok": true,
+      "error_upper": -0.05886372119216089,
+      "coverage_ok": true,
+      "coverage_lower": 0.805,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.7422118963780184,
+    "date": "2015-09-18"
+   },
+   {
+    "event": "reference",
+    "row": 4077,
+    "threshold": 9.864376763232022,
+    "date": "2016-03-18"
+   },
+   {
+    "event": "alarm",
+    "row": 4150,
+    "signal": "errors up",
+    "date": "2016-07-01"
+   },
+   {
+    "event": "deploy",
+    "row": 4335,
+    "start": 4151,
+    "fix": "retrain",
+    "q": 1.656794259555771,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.711836103860944,
+      "error_ok": false,
+      "error_upper": 0.08465930031881141,
+      "coverage_ok": true,
+      "coverage_lower": 0.8441666666666666,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.10036863405209,
+      "error_ok": false,
+      "error_upper": 0.008792187811453432,
+      "coverage_ok": true,
+      "coverage_lower": 0.9025,
+      "coverage_method": "block",
+      "accepted": false
+     }
+    ],
+    "cost": 35449,
+    "before_q": 1.719533443649267,
+    "date": "2017-03-28"
+   },
+   {
+    "event": "reference",
+    "row": 4460,
+    "threshold": 8.00160005161715,
+    "date": "2017-09-25"
+   },
+   {
+    "event": "alarm",
+    "row": 4503,
+    "signal": "misses up",
+    "date": "2017-11-24"
+   },
+   {
+    "event": "deploy",
+    "row": 4688,
+    "start": 4504,
+    "fix": "recalibrate",
+    "q": 2.3769981302848677,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.3769981302848677,
+      "error_ok": true,
+      "error_upper": -0.0034598578175471795,
+      "coverage_ok": true,
+      "coverage_lower": 0.9216666666666666,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.656794259555771,
+    "date": "2018-08-21"
+   },
+   {
+    "event": "reference",
+    "row": 4813,
+    "threshold": 11.58632193272618,
+    "date": "2019-02-21"
+   },
+   {
+    "event": "alarm",
+    "row": 4939,
+    "signal": "misses up",
+    "date": "2019-08-21"
+   },
+   {
+    "event": "deploy",
+    "row": 5124,
+    "start": 4940,
+    "fix": "retrain",
+    "q": 3.6631209650886616,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.7211715844149145,
+      "error_ok": false,
+      "error_upper": 0.6910015860188843,
+      "coverage_ok": false,
+      "coverage_lower": 0.5666666666666668,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 1.3417829330744784,
+      "error_ok": false,
+      "error_upper": 0.5071250789204571,
+      "coverage_ok": false,
+      "coverage_lower": 0.46124999999999994,
+      "coverage_method": "block",
+      "accepted": false
+     }
+    ],
+    "cost": 30793,
+    "before_q": 2.3769981302848677,
+    "date": "2020-05-15"
+   },
+   {
+    "event": "reference",
+    "row": 5249,
+    "threshold": 11.798119333757452,
+    "date": "2020-11-11"
+   },
+   {
+    "event": "alarm",
+    "row": 6356,
+    "signal": "errors up",
+    "date": "2025-04-10"
+   },
+   {
+    "event": "deploy",
+    "row": 6541,
+    "start": 6357,
+    "fix": "recalibrate",
+    "q": 1.445373577866105,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.445373577866105,
+      "error_ok": true,
+      "error_upper": -0.02299662783687613,
+      "coverage_ok": true,
+      "coverage_lower": 0.8016666666666666,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 3.6631209650886616,
+    "date": "2026-01-06"
+   },
+   {
+    "event": "reference",
+    "row": 6666,
+    "threshold": 10.7437878205019,
+    "date": "2026-07-08"
+   },
+   {
+    "event": "alarm",
+    "row": 6691,
+    "signal": "misses up",
+    "date": "2026-08-12"
+   }
+  ]
+ },
+ {
+  "policy": "nexus_block",
+  "seed": 2,
+  "events": [
+   {
+    "event": "alarm",
+    "row": 1790,
+    "signal": "misses up",
+    "date": "2007-02-16"
+   },
+   {
+    "event": "deploy",
+    "row": 1975,
+    "start": 1791,
+    "fix": "recalibrate",
+    "q": 2.0103471055222473,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.0103471055222473,
+      "error_ok": true,
+      "error_upper": -0.2215662668332379,
+      "coverage_ok": true,
+      "coverage_lower": 0.8695833333333333,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.5376683291140962,
+    "date": "2007-11-09"
+   },
+   {
+    "event": "reference",
+    "row": 2100,
+    "threshold": 9.592990710421542,
+    "date": "2008-05-12"
+   },
+   {
+    "event": "alarm",
+    "row": 2190,
+    "signal": "misses up",
+    "date": "2008-09-18"
+   },
+   {
+    "event": "deploy",
+    "row": 2375,
+    "start": 2191,
+    "fix": "recalibrate",
+    "q": 2.6009584630722165,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.6009584630722165,
+      "error_ok": true,
+      "error_upper": -0.09866079157604017,
+      "coverage_ok": true,
+      "coverage_lower": 0.9704869503929601,
+      "coverage_method": "binomial",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.0103471055222473,
+    "date": "2009-06-15"
+   },
+   {
+    "event": "reference",
+    "row": 2500,
+    "threshold": 7.561794183661551,
+    "date": "2009-12-10"
+   },
+   {
+    "event": "alarm",
+    "row": 2527,
+    "signal": "errors up",
+    "date": "2010-01-21"
+   },
+   {
+    "event": "deploy",
+    "row": 2712,
+    "start": 2528,
+    "fix": "recalibrate",
+    "q": 1.799567514978575,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.799567514978575,
+      "error_ok": true,
+      "error_upper": -0.11348498339360757,
+      "coverage_ok": true,
+      "coverage_lower": 0.9120833333333334,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.6009584630722165,
+    "date": "2010-10-14"
+   },
+   {
+    "event": "reference",
+    "row": 2837,
+    "threshold": 7.390817044531134,
+    "date": "2011-04-13"
+   },
+   {
+    "event": "alarm",
+    "row": 2912,
+    "signal": "misses up",
+    "date": "2011-08-01"
+   },
+   {
+    "event": "deploy",
+    "row": 3097,
+    "start": 2913,
+    "fix": "recalibrate",
+    "q": 1.9261837351521485,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.9261837351521485,
+      "error_ok": true,
+      "error_upper": -2.8599319007403716,
+      "coverage_ok": true,
+      "coverage_lower": 0.9316666666666666,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.799567514978575,
+    "date": "2012-04-25"
+   },
+   {
+    "event": "reference",
+    "row": 3222,
+    "threshold": 12.343646758494087,
+    "date": "2012-10-22"
+   },
+   {
+    "event": "alarm",
+    "row": 3242,
+    "signal": "errors up",
+    "date": "2012-11-21"
+   },
+   {
+    "event": "deploy",
+    "row": 3427,
+    "start": 3243,
+    "fix": "recalibrate",
+    "q": 1.885268887733556,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.885268887733556,
+      "error_ok": true,
+      "error_upper": -0.005750466061816256,
+      "coverage_ok": true,
+      "coverage_lower": 0.8833333333333334,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.9261837351521485,
+    "date": "2013-08-19"
+   },
+   {
+    "event": "reference",
+    "row": 3552,
+    "threshold": 9.609335572112702,
+    "date": "2014-02-18"
+   },
+   {
+    "event": "alarm",
+    "row": 3766,
+    "signal": "errors up",
+    "date": "2014-12-22"
+   },
+   {
+    "event": "deploy",
+    "row": 3951,
+    "start": 3767,
+    "fix": "recalibrate",
+    "q": 1.892214990987391,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.892214990987391,
+      "error_ok": true,
+      "error_upper": -0.021103733653057316,
+      "coverage_ok": true,
+      "coverage_lower": 0.8416666666666667,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.885268887733556,
+    "date": "2015-09-17"
+   },
+   {
+    "event": "reference",
+    "row": 4076,
+    "threshold": 10.058294440813539,
+    "date": "2016-03-17"
+   },
+   {
+    "event": "alarm",
+    "row": 4150,
+    "signal": "errors up",
+    "date": "2016-07-01"
+   },
+   {
+    "event": "deploy",
+    "row": 4335,
+    "start": 4151,
+    "fix": "retrain",
+    "q": 1.671741599620137,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.7059678439869803,
+      "error_ok": false,
+      "error_upper": 0.09789570908835775,
+      "coverage_ok": true,
+      "coverage_lower": 0.8441666666666666,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.1369895819460853,
+      "error_ok": false,
+      "error_upper": 0.0002506862917751526,
+      "coverage_ok": true,
+      "coverage_lower": 0.9025,
+      "coverage_method": "block",
+      "accepted": false
+     }
+    ],
+    "cost": 36613,
+    "before_q": 1.892214990987391,
+    "date": "2017-03-28"
+   },
+   {
+    "event": "reference",
+    "row": 4460,
+    "threshold": 8.060743075906577,
+    "date": "2017-09-25"
+   },
+   {
+    "event": "alarm",
+    "row": 4503,
+    "signal": "misses up",
+    "date": "2017-11-24"
+   },
+   {
+    "event": "deploy",
+    "row": 4688,
+    "start": 4504,
+    "fix": "retrain",
+    "q": 1.6228411680977768,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.4437064827156516,
+      "error_ok": false,
+      "error_upper": 0.011937217976876524,
+      "coverage_ok": true,
+      "coverage_lower": 0.9191666666666668,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.5883016567039494,
+      "error_ok": false,
+      "error_upper": 0.018548690545302254,
+      "coverage_ok": true,
+      "coverage_lower": 0.9095833333333334,
+      "coverage_method": "block",
+      "accepted": false
+     }
+    ],
+    "cost": 79487,
+    "before_q": 1.671741599620137,
+    "date": "2018-08-21"
+   },
+   {
+    "event": "reference",
+    "row": 4813,
+    "threshold": 10.298952829100655,
+    "date": "2019-02-21"
+   },
+   {
+    "event": "alarm",
+    "row": 4941,
+    "signal": "misses up",
+    "date": "2019-08-23"
+   },
+   {
+    "event": "deploy",
+    "row": 5126,
+    "start": 4942,
+    "fix": "recalibrate",
+    "q": 1.515077563472775,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.515077563472775,
+      "error_ok": true,
+      "error_upper": -0.23037300576001624,
+      "coverage_ok": true,
+      "coverage_lower": 0.8441666666666666,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.6228411680977768,
+    "date": "2020-05-19"
+   },
+   {
+    "event": "reference",
+    "row": 5251,
+    "threshold": 10.304574556180802,
+    "date": "2020-11-13"
+   },
+   {
+    "event": "alarm",
+    "row": 5711,
+    "signal": "errors up",
+    "date": "2022-09-14"
+   },
+   {
+    "event": "deploy",
+    "row": 5896,
+    "start": 5712,
+    "fix": "recalibrate",
+    "q": 1.6578100937416285,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.6578100937416285,
+      "error_ok": true,
+      "error_upper": -0.013706616121618567,
+      "coverage_ok": true,
+      "coverage_lower": 0.9316666666666666,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.515077563472775,
+    "date": "2023-06-09"
+   },
+   {
+    "event": "reference",
+    "row": 6021,
+    "threshold": 12.752412458578942,
+    "date": "2023-12-07"
+   },
+   {
+    "event": "alarm",
+    "row": 6280,
+    "signal": "errors up",
+    "date": "2024-12-18"
+   },
+   {
+    "event": "deploy",
+    "row": 6465,
+    "start": 6281,
+    "fix": "recalibrate",
+    "q": 1.571698060483275,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.571698060483275,
+      "error_ok": true,
+      "error_upper": -0.00213438248581288,
+      "coverage_ok": true,
+      "coverage_lower": 0.9199999999999999,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.6578100937416285,
+    "date": "2025-09-17"
+   },
+   {
+    "event": "reference",
+    "row": 6590,
+    "threshold": 14.543185082768545,
+    "date": "2026-03-18"
+   },
+   {
+    "event": "alarm",
+    "row": 6752,
+    "signal": "errors up",
+    "date": "2026-11-06"
+   }
+  ]
+ },
+ {
+  "policy": "nexus_block",
+  "seed": 3,
+  "events": [
+   {
+    "event": "alarm",
+    "row": 1796,
+    "signal": "errors up",
+    "date": "2007-02-27"
+   },
+   {
+    "event": "deploy",
+    "row": 1981,
+    "start": 1797,
+    "fix": "recalibrate",
+    "q": 1.9738494342534707,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.9738494342534707,
+      "error_ok": true,
+      "error_upper": -0.20834561460545598,
+      "coverage_ok": true,
+      "coverage_lower": 0.8695833333333333,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.5366383995153725,
+    "date": "2007-11-19"
+   },
+   {
+    "event": "reference",
+    "row": 2106,
+    "threshold": 9.59299071042858,
+    "date": "2008-05-20"
+   },
+   {
+    "event": "alarm",
+    "row": 2191,
+    "signal": "misses up",
+    "date": "2008-09-19"
+   },
+   {
+    "event": "deploy",
+    "row": 2376,
+    "start": 2192,
+    "fix": "recalibrate",
+    "q": 2.6523515344154966,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.6523515344154966,
+      "error_ok": true,
+      "error_upper": -0.11345098042347636,
+      "coverage_ok": true,
+      "coverage_lower": 0.9704869503929601,
+      "coverage_method": "binomial",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.9738494342534707,
+    "date": "2009-06-16"
+   },
+   {
+    "event": "reference",
+    "row": 2501,
+    "threshold": 7.509881943036962,
+    "date": "2009-12-11"
+   },
+   {
+    "event": "alarm",
+    "row": 2528,
+    "signal": "errors up",
+    "date": "2010-01-22"
+   },
+   {
+    "event": "deploy",
+    "row": 2713,
+    "start": 2529,
+    "fix": "recalibrate",
+    "q": 1.8653539793838683,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.8653539793838683,
+      "error_ok": true,
+      "error_upper": -0.08726107204723303,
+      "coverage_ok": true,
+      "coverage_lower": 0.9412499999999999,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.6523515344154966,
+    "date": "2010-10-15"
+   },
+   {
+    "event": "reference",
+    "row": 2838,
+    "threshold": 6.724367907099358,
+    "date": "2011-04-14"
+   },
+   {
+    "event": "alarm",
+    "row": 2915,
+    "signal": "misses up",
+    "date": "2011-08-04"
+   },
+   {
+    "event": "deploy",
+    "row": 3100,
+    "start": 2916,
+    "fix": "recalibrate",
+    "q": 1.8856475029406647,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.8856475029406647,
+      "error_ok": true,
+      "error_upper": -2.6967744203513075,
+      "coverage_ok": true,
+      "coverage_lower": 0.9311666666666667,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.8653539793838683,
+    "date": "2012-04-30"
+   },
+   {
+    "event": "reference",
+    "row": 3225,
+    "threshold": 12.288283066103894,
+    "date": "2012-10-25"
+   },
+   {
+    "event": "alarm",
+    "row": 3269,
+    "signal": "errors up",
+    "date": "2013-01-02"
+   },
+   {
+    "event": "deploy",
+    "row": 3454,
+    "start": 3270,
+    "fix": "recalibrate",
+    "q": 1.6671179598598007,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.6671179598598007,
+      "error_ok": true,
+      "error_upper": -0.014595489250534471,
+      "coverage_ok": true,
+      "coverage_lower": 0.8829166666666667,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.8856475029406647,
+    "date": "2013-09-26"
+   },
+   {
+    "event": "reference",
+    "row": 3579,
+    "threshold": 9.683162768819724,
+    "date": "2014-03-27"
+   },
+   {
+    "event": "alarm",
+    "row": 3767,
+    "signal": "errors up",
+    "date": "2014-12-23"
+   },
+   {
+    "event": "deploy",
+    "row": 3952,
+    "start": 3768,
+    "fix": "recalibrate",
+    "q": 1.7863671740032898,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.7863671740032898,
+      "error_ok": true,
+      "error_upper": -0.06025239077617854,
+      "coverage_ok": true,
+      "coverage_lower": 0.8241666666666666,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.6671179598598007,
+    "date": "2015-09-18"
+   },
+   {
+    "event": "reference",
+    "row": 4077,
+    "threshold": 10.062166990579234,
+    "date": "2016-03-18"
+   },
+   {
+    "event": "alarm",
+    "row": 4151,
+    "signal": "errors up",
+    "date": "2016-07-05"
+   },
+   {
+    "event": "deploy",
+    "row": 4336,
+    "start": 4152,
+    "fix": "retrain",
+    "q": 1.6754445000457672,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.6913289348504426,
+      "error_ok": false,
+      "error_upper": 0.08890182365499814,
+      "coverage_ok": true,
+      "coverage_lower": 0.8441666666666666,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.168644803973427,
+      "error_ok": false,
+      "error_upper": 0.006098624783956154,
+      "coverage_ok": true,
+      "coverage_lower": 0.9120833333333334,
+      "coverage_method": "block",
+      "accepted": false
+     }
+    ],
+    "cost": 49611,
+    "before_q": 1.7863671740032898,
+    "date": "2017-03-29"
+   },
+   {
+    "event": "reference",
+    "row": 4461,
+    "threshold": 7.3396706412387775,
+    "date": "2017-09-26"
+   },
+   {
+    "event": "alarm",
+    "row": 4508,
+    "signal": "errors up",
+    "date": "2017-12-01"
+   },
+   {
+    "event": "deploy",
+    "row": 4693,
+    "start": 4509,
+    "fix": "fine_tune",
+    "q": 2.0215065280935405,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.7586019416943204,
+      "error_ok": false,
+      "error_upper": 0.01338537440885934,
+      "coverage_ok": true,
+      "coverage_lower": 0.9704166666666666,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.0215065280935405,
+      "error_ok": true,
+      "error_upper": -0.05317526889812596,
+      "coverage_ok": true,
+      "coverage_lower": 0.9020833333333333,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 15000,
+    "before_q": 1.6754445000457672,
+    "date": "2018-08-28"
+   },
+   {
+    "event": "reference",
+    "row": 4818,
+    "threshold": 12.917371042891702,
+    "date": "2019-02-28"
+   },
+   {
+    "event": "alarm",
+    "row": 4942,
+    "signal": "misses up",
+    "date": "2019-08-26"
+   },
+   {
+    "event": "deploy",
+    "row": 5127,
+    "start": 4943,
+    "fix": "retrain",
+    "q": 3.599234866836187,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.7027474636511089,
+      "error_ok": false,
+      "error_upper": 0.2703192153343363,
+      "coverage_ok": false,
+      "coverage_lower": 0.7199166666666668,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 1.5496460595583856,
+      "error_ok": false,
+      "error_upper": 0.7099598397518139,
+      "coverage_ok": false,
+      "coverage_lower": 0.4654166666666665,
+      "coverage_method": "block",
+      "accepted": false
+     }
+    ],
+    "cost": 25943,
+    "before_q": 2.0215065280935405,
+    "date": "2020-05-20"
+   },
+   {
+    "event": "reference",
+    "row": 5252,
+    "threshold": 10.885528725679585,
+    "date": "2020-11-16"
+   },
+   {
+    "event": "alarm",
+    "row": 5630,
+    "signal": "misses up",
+    "date": "2022-05-18"
+   },
+   {
+    "event": "deploy",
+    "row": 5815,
+    "start": 5631,
+    "fix": "fine_tune",
+    "q": 2.22369189610813,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.0119914340165526,
+      "error_ok": false,
+      "error_upper": 0.6983797336325672,
+      "coverage_ok": false,
+      "coverage_lower": 0.7979166666666666,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.22369189610813,
+      "error_ok": true,
+      "error_upper": -0.004312734603969255,
+      "coverage_ok": true,
+      "coverage_lower": 0.8733333333333334,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 15000,
+    "before_q": 3.599234866836187,
+    "date": "2023-02-13"
+   },
+   {
+    "event": "reference",
+    "row": 5940,
+    "threshold": 12.310175927313587,
+    "date": "2023-08-14"
+   },
+   {
+    "event": "alarm",
+    "row": 6012,
+    "signal": "errors up",
+    "date": "2023-11-24"
+   },
+   {
+    "event": "deploy",
+    "row": 6197,
+    "start": 6013,
+    "fix": "recalibrate",
+    "q": 1.6834524121238432,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.6834524121238432,
+      "error_ok": true,
+      "error_upper": -0.5921864260052088,
+      "coverage_ok": true,
+      "coverage_lower": 0.8329166666666666,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.22369189610813,
+    "date": "2024-08-21"
+   },
+   {
+    "event": "reference",
+    "row": 6322,
+    "threshold": 10.394070408505453,
+    "date": "2025-02-21"
+   },
+   {
+    "event": "alarm",
+    "row": 6354,
+    "signal": "errors up",
+    "date": "2025-04-08"
+   },
+   {
+    "event": "deploy",
+    "row": 6539,
+    "start": 6355,
+    "fix": "retrain",
+    "q": 1.4775327656278914,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.867152762669514,
+      "error_ok": false,
+      "error_upper": 0.1503026626596353,
+      "coverage_ok": true,
+      "coverage_lower": 0.825,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.1092662122540076,
+      "error_ok": false,
+      "error_upper": 0.039023700354217344,
+      "coverage_ok": true,
+      "coverage_lower": 0.8016666666666666,
+      "coverage_method": "block",
+      "accepted": false
+     }
+    ],
+    "cost": 25361,
+    "before_q": 1.6834524121238432,
+    "date": "2026-01-02"
+   },
+   {
+    "event": "reference",
+    "row": 6664,
+    "threshold": 10.868035615445976,
+    "date": "2026-07-06"
+   },
+   {
+    "event": "alarm",
+    "row": 6752,
+    "signal": "errors up",
+    "date": "2026-11-06"
+   }
+  ]
+ },
+ {
+  "policy": "nexus_block",
+  "seed": 4,
+  "events": [
+   {
+    "event": "alarm",
+    "row": 1796,
+    "signal": "errors up",
+    "date": "2007-02-27"
+   },
+   {
+    "event": "deploy",
+    "row": 1981,
+    "start": 1797,
+    "fix": "recalibrate",
+    "q": 1.9988015416078289,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.9988015416078289,
+      "error_ok": true,
+      "error_upper": -0.2263311450412853,
+      "coverage_ok": true,
+      "coverage_lower": 0.8791666666666667,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.5718351582683645,
+    "date": "2007-11-19"
+   },
+   {
+    "event": "reference",
+    "row": 2106,
+    "threshold": 10.205153099324091,
+    "date": "2008-05-20"
+   },
+   {
+    "event": "alarm",
+    "row": 2189,
+    "signal": "misses up",
+    "date": "2008-09-17"
+   },
+   {
+    "event": "deploy",
+    "row": 2374,
+    "start": 2190,
+    "fix": "recalibrate",
+    "q": 2.8223946582871515,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.8223946582871515,
+      "error_ok": true,
+      "error_upper": -0.14037187618989116,
+      "coverage_ok": true,
+      "coverage_lower": 0.9704869503929601,
+      "coverage_method": "binomial",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.9988015416078289,
+    "date": "2009-06-12"
+   },
+   {
+    "event": "reference",
+    "row": 2499,
+    "threshold": 7.717181884127028,
+    "date": "2009-12-09"
+   },
+   {
+    "event": "alarm",
+    "row": 2527,
+    "signal": "errors up",
+    "date": "2010-01-21"
+   },
+   {
+    "event": "deploy",
+    "row": 2712,
+    "start": 2528,
+    "fix": "recalibrate",
+    "q": 1.8833248923395598,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.8833248923395598,
+      "error_ok": true,
+      "error_upper": -0.11353370264607915,
+      "coverage_ok": true,
+      "coverage_lower": 0.9120833333333334,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.8223946582871515,
+    "date": "2010-10-14"
+   },
+   {
+    "event": "reference",
+    "row": 2837,
+    "threshold": 7.174248709517609,
+    "date": "2011-04-13"
+   },
+   {
+    "event": "alarm",
+    "row": 2915,
+    "signal": "misses up",
+    "date": "2011-08-04"
+   },
+   {
+    "event": "deploy",
+    "row": 3100,
+    "start": 2916,
+    "fix": "recalibrate",
+    "q": 1.907804914538395,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.907804914538395,
+      "error_ok": true,
+      "error_upper": -2.6769446326230715,
+      "coverage_ok": true,
+      "coverage_lower": 0.9412499999999999,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.8833248923395598,
+    "date": "2012-04-30"
+   },
+   {
+    "event": "reference",
+    "row": 3225,
+    "threshold": 11.733465013766551,
+    "date": "2012-10-25"
+   },
+   {
+    "event": "alarm",
+    "row": 3269,
+    "signal": "errors up",
+    "date": "2013-01-02"
+   },
+   {
+    "event": "deploy",
+    "row": 3454,
+    "start": 3270,
+    "fix": "recalibrate",
+    "q": 1.759454537748997,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.759454537748997,
+      "error_ok": true,
+      "error_upper": -0.026948182080345107,
+      "coverage_ok": true,
+      "coverage_lower": 0.8829166666666667,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.907804914538395,
+    "date": "2013-09-26"
+   },
+   {
+    "event": "reference",
+    "row": 3579,
+    "threshold": 9.756297265074238,
+    "date": "2014-03-27"
+   },
+   {
+    "event": "alarm",
+    "row": 3767,
+    "signal": "errors up",
+    "date": "2014-12-23"
+   },
+   {
+    "event": "deploy",
+    "row": 3952,
+    "start": 3768,
+    "fix": "retrain",
+    "q": 2.500143226701419,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.710737304276206,
+      "error_ok": true,
+      "error_upper": -0.06568303842446978,
+      "coverage_ok": false,
+      "coverage_lower": 0.7949166666666667,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 1.6575931971745983,
+      "error_ok": true,
+      "error_upper": -0.06781954828667952,
+      "coverage_ok": false,
+      "coverage_lower": 0.7891666666666668,
+      "coverage_method": "block",
+      "accepted": false
+     }
+    ],
+    "cost": 56595,
+    "before_q": 1.759454537748997,
+    "date": "2015-09-18"
+   },
+   {
+    "event": "reference",
+    "row": 4077,
+    "threshold": 12.536322356690214,
+    "date": "2016-03-18"
+   },
+   {
+    "event": "alarm",
+    "row": 4119,
+    "signal": "errors down",
+    "date": "2016-05-18"
+   },
+   {
+    "event": "deploy",
+    "row": 4304,
+    "start": 4120,
+    "fix": "retrain",
+    "q": 1.6734928385533752,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.471895602300672,
+      "error_ok": false,
+      "error_upper": 0.6652904029863274,
+      "coverage_ok": true,
+      "coverage_lower": 0.8150000000000001,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.6094402481169428,
+      "error_ok": false,
+      "error_upper": 0.2966442092927639,
+      "coverage_ok": true,
+      "coverage_lower": 0.85375,
+      "coverage_method": "block",
+      "accepted": false
+     }
+    ],
+    "cost": 24003,
+    "before_q": 2.500143226701419,
+    "date": "2017-02-10"
+   },
+   {
+    "event": "reference",
+    "row": 4429,
+    "threshold": 7.066883209471847,
+    "date": "2017-08-10"
+   },
+   {
+    "event": "alarm",
+    "row": 4502,
+    "signal": "misses up",
+    "date": "2017-11-22"
+   },
+   {
+    "event": "deploy",
+    "row": 4687,
+    "start": 4503,
+    "fix": "recalibrate",
+    "q": 1.8908521020400921,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.8908521020400921,
+      "error_ok": true,
+      "error_upper": -0.023836465635678483,
+      "coverage_ok": true,
+      "coverage_lower": 0.8845833333333333,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 1.6734928385533752,
+    "date": "2018-08-20"
+   },
+   {
+    "event": "reference",
+    "row": 4812,
+    "threshold": 11.73961763987073,
+    "date": "2019-02-20"
+   },
+   {
+    "event": "alarm",
+    "row": 5071,
+    "signal": "misses up",
+    "date": "2020-03-02"
+   },
+   {
+    "event": "deploy",
+    "row": 5256,
+    "start": 5072,
+    "fix": "fine_tune",
+    "q": 2.6470442721705703,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.5095237183271606,
+      "error_ok": false,
+      "error_upper": 0.30723371934627647,
+      "coverage_ok": true,
+      "coverage_lower": 0.9704166666666666,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.6470442721705703,
+      "error_ok": true,
+      "error_upper": -0.09788504594630953,
+      "coverage_ok": true,
+      "coverage_lower": 0.9316666666666666,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 15000,
+    "before_q": 1.8908521020400921,
+    "date": "2020-11-20"
+   },
+   {
+    "event": "reference",
+    "row": 5381,
+    "threshold": 8.340909090915524,
+    "date": "2021-05-24"
+   },
+   {
+    "event": "alarm",
+    "row": 5657,
+    "signal": "misses up",
+    "date": "2022-06-28"
+   },
+   {
+    "event": "deploy",
+    "row": 5842,
+    "start": 5658,
+    "fix": "retrain",
+    "q": 2.208959313675719,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.173041869877282,
+      "error_ok": false,
+      "error_upper": 0.15406625191445153,
+      "coverage_ok": true,
+      "coverage_lower": 0.8649999999999999,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.028759314180067,
+      "error_ok": false,
+      "error_upper": 0.040783554364714175,
+      "coverage_ok": true,
+      "coverage_lower": 0.8845833333333333,
+      "coverage_method": "block",
+      "accepted": false
+     }
+    ],
+    "cost": 48641,
+    "before_q": 2.6470442721705703,
+    "date": "2023-03-23"
+   },
+   {
+    "event": "reference",
+    "row": 5967,
+    "threshold": 11.269322518561966,
+    "date": "2023-09-21"
+   },
+   {
+    "event": "alarm",
+    "row": 6035,
+    "signal": "misses up",
+    "date": "2023-12-28"
+   },
+   {
+    "event": "deploy",
+    "row": 6220,
+    "start": 6036,
+    "fix": "recalibrate",
+    "q": 1.9877920283163129,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 1.9877920283163129,
+      "error_ok": true,
+      "error_upper": -2.6228486711333354,
+      "coverage_ok": true,
+      "coverage_lower": 0.8170833333333332,
+      "coverage_method": "block",
+      "accepted": true
+     }
+    ],
+    "cost": 0,
+    "before_q": 2.208959313675719,
+    "date": "2024-09-24"
+   },
+   {
+    "event": "reference",
+    "row": 6345,
+    "threshold": 15.403488002892958,
+    "date": "2025-03-26"
+   },
+   {
+    "event": "alarm",
+    "row": 6352,
+    "signal": "errors up",
+    "date": "2025-04-04"
+   },
+   {
+    "event": "deploy",
+    "row": 6537,
+    "start": 6353,
+    "fix": "retrain",
+    "q": 1.610607867321595,
+    "tests": [
+     {
+      "fix": "recalibrate",
+      "q": 2.133652589374108,
+      "error_ok": false,
+      "error_upper": 0.3726010216013791,
+      "coverage_ok": true,
+      "coverage_lower": 0.8733333333333334,
+      "coverage_method": "block",
+      "accepted": false
+     },
+     {
+      "fix": "fine_tune",
+      "q": 2.016008395464442,
+      "error_ok": false,
+      "error_upper": 0.11634222295499094,
+      "coverage_ok": true,
+      "coverage_lower": 0.8224999999999998,
+      "coverage_method": "block",
+      "accepted": false
+     }
+    ],
+    "cost": 26719,
+    "before_q": 1.9877920283163129,
+    "date": "2025-12-30"
+   },
+   {
+    "event": "reference",
+    "row": 6662,
+    "threshold": 11.58815312357126,
+    "date": "2026-07-01"
+   },
+   {
+    "event": "alarm",
+    "row": 6752,
+    "signal": "errors up",
+    "date": "2026-11-06"
+   }
+  ]
+ }
+]

@@ -1,0 +1,14 @@
+# SENSITIVITY CHECK, run after the final result was known: retraining on post-alarm data only
+name: stock_sens_post_only
+source: yahoo            # yahoo | arch | path to a CSV with Date, High, Low, Close, Volume
+symbol: ^GSPC
+last: null               # everything up to the newest day in the cached download
+splits: {train: "2000-01-01", calibration: "2005-01-01", reference: "2006-01-01", online: "2007-01-01"}
+periods: {"2007-2018": ["2007-01-01", "2019-01-01"], "2019 onwards": ["2019-01-01", "2100-01-01"]}
+seeds: [0, 1, 2, 3, 4]
+policies: [retrain, nexus_iid, nexus_block]
+controller: {alpha: 0.10, margin_err: 0.10, margin_cov: 0.10, level: 0.90, n_fit: 50, n_ucal: 30, gap: 5, n_val: 100,
+             n_ref: 125, n_recal: 80, retrain_data: post_only, window: 1500, every: 252, cusum_k: 0.25, arl: 500,
+             aci_gamma: 0.005, boot_reps: 1000}
+model: {kind: residual, members: 5, hidden: 32, dropout: 0.1, lr: 0.002, wd: 0.01, epochs: 150, patience: 15,
+        ft_epochs: 60, ft_lr: 0.001, ft_stay_close: 0.01}

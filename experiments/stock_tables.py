@@ -77,11 +77,13 @@ if __name__ == "__main__":
         lin += [dict(period=name, forecast=c, rmse=np.sqrt(np.mean((rows.y - rows[c]) ** 2))) for c in ("persistence", "har_frozen", "har_yearly")]
     (folder / "tables").mkdir(exist_ok=True)
     events = event_rows(json.loads((folder / "events.json").read_text()), conf["periods"])
-    for name, t in dict(metrics=pd.DataFrame(metrics), dm_tests=pd.DataFrame(dm), linear=pd.DataFrame(lin), events=events).items():
+    mean_events = events.groupby(["period", "policy"], sort=False).mean().drop(columns="seed").reset_index()
+    for name, t in dict(metrics=pd.DataFrame(metrics), dm_tests=pd.DataFrame(dm), linear=pd.DataFrame(lin), events=events,
+                        events_mean=mean_events).items():
         t.to_csv(folder / "tables" / f"{name}.csv", index=False)
     pd.set_option("display.width", 220)
     print(pd.DataFrame(metrics)[["period", "policy", "rmse", "coverage", "coverage_low", "coverage_high", "width", "interval_score",
                                  "interval_score_low", "interval_score_high", "worst_126_day_coverage"]].round(3).to_string(index=False))
     print(pd.DataFrame(dm).round(4).to_string(index=False))
     print(pd.DataFrame(lin).round(4).to_string(index=False))
-    print(events.groupby(["period", "policy"], sort=False).mean(numeric_only=True).drop(columns="seed").round(2).to_string())
+    print(mean_events.round(2).to_string(index=False))

@@ -1,0 +1,21 @@
+period,policy,seed,alarms,cost,none,recalibrate,fine_tune,retrain
+2007-2018,nexus_iid,0,8,1261125,0,4,0,4
+2019 onwards,nexus_iid,0,5,1150125,0,0,0,4
+2007-2018,nexus_iid,1,7,218850,0,6,0,1
+2019 onwards,nexus_iid,1,4,826575,0,2,0,1
+2007-2018,nexus_iid,2,7,792900,0,5,0,2
+2019 onwards,nexus_iid,2,4,180000,0,2,0,1
+2007-2018,nexus_iid,3,8,1033950,0,5,0,3
+2019 onwards,nexus_iid,3,5,185550,0,3,0,1
+2007-2018,nexus_iid,4,7,216075,0,6,0,1
+2019 onwards,nexus_iid,4,4,540000,0,0,0,3
+2007-2018,nexus_block,0,7,180000,0,6,0,1
+2019 onwards,nexus_block,0,4,970500,0,1,0,2
+2007-2018,nexus_block,1,7,218850,0,6,0,1
+2019 onwards,nexus_block,1,4,826575,0,2,0,1
+2007-2018,nexus_block,2,8,30000,0,6,2,0
+2019 onwards,nexus_block,2,4,180000,0,2,0,1
+2007-2018,nexus_block,3,7,213300,0,6,0,1
+2019 onwards,nexus_block,3,4,310050,0,1,0,2
+2007-2018,nexus_block,4,7,216075,0,6,0,1
+2019 onwards,nexus_block,4,4,540000,0,0,0,3

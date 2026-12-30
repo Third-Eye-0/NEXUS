@@ -1,0 +1,35 @@
+item,value,note
+threshold,12.0684087221683,reference ready on 2019-02-28
+steps_to_alarm,109.0,"alarm on 2019-08-05, signal: misses up"
+watch_days,109.0,2019-03-01 to 2019-08-05
+watch_coverage,0.9541284403669725,coverage of the model in use
+watch_rmse,0.8706046356159397,
+watch_vol,7.075886650245948,"typical annualised volatility, %"
+fit_days,50.0,2019-08-06 to 2019-10-15
+fit_coverage,0.96,coverage of the model in use
+fit_rmse,0.9821483345136823,
+fit_vol,9.044669057613717,"typical annualised volatility, %"
+ucal_days,30.0,2019-10-16 to 2019-11-26
+ucal_coverage,1.0,coverage of the model in use
+ucal_rmse,0.6507890513317917,
+ucal_vol,4.9156618139709805,"typical annualised volatility, %"
+val_days,100.0,2019-12-05 to 2020-04-29
+val_coverage,0.9,coverage of the model in use
+val_rmse,1.0690971110362237,
+val_vol,12.314512313136285,"typical annualised volatility, %"
+newref_days,125.0,2020-04-30 to 2020-10-26
+newref_coverage,0.968,coverage of the model in use
+newref_rmse,0.9150279634607895,
+newref_vol,12.100727923302097,"typical annualised volatility, %"
+wait,185.0,deployed on 2020-04-29: retrain
+q_before,2.1701559881647254,
+q_after,2.310369706694682,
+recalibrate_q,1.7482749005958975,"error_ok=False, coverage_ok=False, method=block"
+recalibrate_error_upper,0.1800358838661966,"error_ok=False, coverage_ok=False, method=block"
+recalibrate_coverage_lower,0.7958333333333334,"error_ok=False, coverage_ok=False, method=block"
+fine_tune_q,1.1922054213024875,"error_ok=False, coverage_ok=False, method=block"
+fine_tune_error_upper,1.5573465219119118,"error_ok=False, coverage_ok=False, method=block"
+fine_tune_coverage_lower,0.2666666666666667,"error_ok=False, coverage_ok=False, method=block"
+cost,182775.0,
+cost_finetune,15000.0,
+new_threshold,9.396846688022439,monitoring resumes after 2020-10-26
