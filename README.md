@@ -2,7 +2,7 @@
 
 A forecasting model learns from the past. When the world changes, its forecasts get worse. Then someone has to decide: adjust it a little, or train a new one?
 
-NEXUS makes that decision with statistical tests. It watches a small neural network, raises an alarm when the forecasts go wrong, and uses the **cheapest repair that passes two tests**. This project measures how well that works and **whether the tests can be trusted when each observation depends on the previous ones**, as in most real time series.
+NEXUS makes that decision with statistical tests. It watches a small neural network, raises an alarm when the forecasts go wrong, and uses the **cheapest repair that passes two tests**, or retrains if no cheaper repair does. This project measures how well that works and **whether the tests can be trusted when each observation depends on the previous ones**, as in most real time series.
 
 **What came out**
 
@@ -12,18 +12,7 @@ NEXUS makes that decision with statistical tests. It watches a small neural netw
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Forecast with a<br/>90% interval] --> B[Watch the errors]
-    B -- all normal --> A
-    B -- alarm --> C[Collect new data]
-    C --> D{Step 1, recalibrate:<br/>passes both tests?}
-    D -- yes --> G[Use it]
-    D -- no --> E{Step 2, fine-tune:<br/>passes both tests?}
-    E -- yes --> G
-    E -- no --> F[Step 3, retrain] --> G
-    G --> A
-```
+![The NEXUS loop. After an alarm it collects new data, then tries recalibrating, then fine-tuning, and uses the first that passes both tests. If neither passes, it retrains.](docs/nexus_loop.drawio.svg)
 
 | Repair | What changes | Cost |
 |---|---|---|
@@ -55,8 +44,8 @@ If both tests are valid at level α/2, a bad cheap repair is used with probabili
 
 | Test | independent, iid | independent, block | GARCH, iid | GARCH, block |
 |---|---|---|---|---|
-| Coverage | 3.5%<!--level/percentile/coverage/0.85/independent/400/iid/1/rate|pct--> | 6.0%<!--level/percentile/coverage/0.85/independent/400/block/1/rate|pct--> | 26.1%<!--level/percentile/coverage/0.85/garch/400/iid/1/rate|pct--> | 23.1%<!--level/percentile/coverage/0.85/garch/400/block/1/rate|pct--> |
-| Error (slope too low) | 5.2%<!--level/percentile/error_low/1.1/independent/400/iid/1/rate|pct--> | 6.0%<!--level/percentile/error_low/1.1/independent/400/block/1/rate|pct--> | 18.8%<!--level/percentile/error_low/1.1/garch/400/iid/1/rate|pct--> | 16.3%<!--level/percentile/error_low/1.1/garch/400/block/1/rate|pct--> |
+| Coverage | 3.5%<!--level/percentile/coverage/0.85/independent/400/iid/1/rate\|pct--> | 6.0%<!--level/percentile/coverage/0.85/independent/400/block/1/rate\|pct--> | 26.1%<!--level/percentile/coverage/0.85/garch/400/iid/1/rate\|pct--> | 23.1%<!--level/percentile/coverage/0.85/garch/400/block/1/rate\|pct--> |
+| Error (slope too low) | 5.2%<!--level/percentile/error_low/1.1/independent/400/iid/1/rate\|pct--> | 6.0%<!--level/percentile/error_low/1.1/independent/400/block/1/rate\|pct--> | 18.8%<!--level/percentile/error_low/1.1/garch/400/iid/1/rate\|pct--> | 16.3%<!--level/percentile/error_low/1.1/garch/400/block/1/rate\|pct--> |
 
 **The full loop** (10 settings, 500 series each, standard errors in brackets):
 
@@ -68,11 +57,11 @@ If both tests are valid at level α/2, a bad cheap repair is used with probabili
 
 | Policy | Interval score (lower is better) | Coverage | Cost (thousand sample-steps) |
 |---|---|---|---|
-| Always retrain | 3.62<!--stock/2019 onwards/retrain/interval_score--> [3.47<!--stock/2019 onwards/retrain/interval_score_low-->, 3.78<!--stock/2019 onwards/retrain/interval_score_high-->] | 90.4%<!--stock/2019 onwards/retrain/coverage|pct--> | 973<!--stockevents/2019 onwards/retrain/cost|k--> |
-| Retrain every year | 3.65<!--stock/2019 onwards/schedule/interval_score--> [3.49<!--stock/2019 onwards/schedule/interval_score_low-->, 3.81<!--stock/2019 onwards/schedule/interval_score_high-->] | 89.9%<!--stock/2019 onwards/schedule/coverage|pct--> | 2,482<!--stockevents/2019 onwards/schedule/cost|k--> |
-| NEXUS (block) | 3.75<!--stock/2019 onwards/nexus_block/interval_score--> [3.62<!--stock/2019 onwards/nexus_block/interval_score_low-->, 3.89<!--stock/2019 onwards/nexus_block/interval_score_high-->] | 94.0%<!--stock/2019 onwards/nexus_block/coverage|pct--> | 220<!--stockevents/2019 onwards/nexus_block/cost|k--> |
-| Adaptive conformal | 3.75<!--stock/2019 onwards/aci/interval_score--> [3.57<!--stock/2019 onwards/aci/interval_score_low-->, 3.94<!--stock/2019 onwards/aci/interval_score_high-->] | 90.0%<!--stock/2019 onwards/aci/coverage|pct--> | 0 |
-| Never update | 3.86<!--stock/2019 onwards/never/interval_score--> [3.62<!--stock/2019 onwards/never/interval_score_low-->, 4.10<!--stock/2019 onwards/never/interval_score_high-->] | 83.5%<!--stock/2019 onwards/never/coverage|pct--> | 0 |
+| Always retrain | 3.62<!--stock/2019 onwards/retrain/interval_score--> [3.47<!--stock/2019 onwards/retrain/interval_score_low-->, 3.78<!--stock/2019 onwards/retrain/interval_score_high-->] | 90.4%<!--stock/2019 onwards/retrain/coverage\|pct--> | 973<!--stockevents/2019 onwards/retrain/cost\|k--> |
+| Retrain every year | 3.65<!--stock/2019 onwards/schedule/interval_score--> [3.49<!--stock/2019 onwards/schedule/interval_score_low-->, 3.81<!--stock/2019 onwards/schedule/interval_score_high-->] | 89.9%<!--stock/2019 onwards/schedule/coverage\|pct--> | 2,482<!--stockevents/2019 onwards/schedule/cost\|k--> |
+| NEXUS (block) | 3.75<!--stock/2019 onwards/nexus_block/interval_score--> [3.62<!--stock/2019 onwards/nexus_block/interval_score_low-->, 3.89<!--stock/2019 onwards/nexus_block/interval_score_high-->] | 94.0%<!--stock/2019 onwards/nexus_block/coverage\|pct--> | 220<!--stockevents/2019 onwards/nexus_block/cost\|k--> |
+| Adaptive conformal | 3.75<!--stock/2019 onwards/aci/interval_score--> [3.57<!--stock/2019 onwards/aci/interval_score_low-->, 3.94<!--stock/2019 onwards/aci/interval_score_high-->] | 90.0%<!--stock/2019 onwards/aci/coverage\|pct--> | 0 |
+| Never update | 3.86<!--stock/2019 onwards/never/interval_score--> [3.62<!--stock/2019 onwards/never/interval_score_low-->, 4.10<!--stock/2019 onwards/never/interval_score_high-->] | 83.5%<!--stock/2019 onwards/never/coverage\|pct--> | 0 |
 
 Always retraining is significantly better than NEXUS (Diebold-Mariano p = 0.0001<!--dm/2019 onwards/retrain/interval score/p-->). NEXUS and adaptive conformal inference cannot be distinguished (p = 0.98<!--dm/2019 onwards/aci/interval score/p-->). The years 2007 to 2018 had been seen in an earlier version and are reported separately in the paper. This is a study of model updating, not a trading strategy.
 
@@ -114,6 +103,7 @@ The first command after the installation runs all checks, the second shows one a
 - After a false alarm it is busy collecting data and can miss a real change for a long time.
 - The networks are small, and the simulations cover one change per series and one type of volatility clustering.
 - This is research code.
+
 ## Credit
 
 Choosing the simplest adequate model update is not a new idea. It follows Vergouwe et al. (2017), [doi:10.1002/sim.7179](https://doi.org/10.1002/sim.7179), and Davis et al. (2019), [doi:10.1093/jamia/ocz127](https://doi.org/10.1093/jamia/ocz127), who developed such procedures for clinical prediction models. Adaptive conformal inference is by [Gibbs and Candès (2021)](https://arxiv.org/abs/2106.00170). What is studied here is the combination with monitoring and non-inferiority tests on error and coverage, and how these tests behave under time dependence.
