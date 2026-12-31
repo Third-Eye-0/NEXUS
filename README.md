@@ -113,8 +113,7 @@ The first command after the installation runs all checks, the second shows one a
 - After an alarm on stock data NEXUS waits 185 trading days before it decides, and a second change in that time can mislead it.
 - After a false alarm it is busy collecting data and can miss a real change for a long time.
 - The networks are small, and the simulations cover one change per series and one type of volatility clustering.
-- This is research code, not a trading system or investment advice.
-
+- This is research code.
 ## Credit
 
 Choosing the simplest adequate model update is not a new idea. It follows Vergouwe et al. (2017), [doi:10.1002/sim.7179](https://doi.org/10.1002/sim.7179), and Davis et al. (2019), [doi:10.1093/jamia/ocz127](https://doi.org/10.1093/jamia/ocz127), who developed such procedures for clinical prediction models. Adaptive conformal inference is by [Gibbs and Candès (2021)](https://arxiv.org/abs/2106.00170). What is studied here is the combination with monitoring and non-inferiority tests on error and coverage, and how these tests behave under time dependence.
